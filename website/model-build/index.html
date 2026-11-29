@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How UnEarth selected, tested and packaged private local AI models for a lifetime of photos.">
+  <meta name="theme-color" content="#050709">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="UnEarth Photos">
+  <meta property="og:url" content="https://unearthphotos.app/model-build/">
+  <meta property="og:title" content="Model Build — UnEarth Photos">
+  <meta property="og:description" content="Nine candidates, three bake-offs, and one private local-AI stack built for a lifetime of photos.">
+  <meta property="og:image" content="https://unearthphotos.app/model-build/assets/model-journey-hero.png">
+  <link rel="canonical" href="https://unearthphotos.app/model-build/">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Model Build — UnEarth Photos</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .brand{display:block;width:190px;color:inherit;text-decoration:none}
+    .brand img{display:block;width:100%;height:auto}
+    footer>a{display:block;width:155px}
+    footer>a img{display:block;width:100%;height:auto}
+    @media(max-width:560px){.brand{width:150px}}
+  </style>
+  <script data-goatcounter="https://nytransit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="../" aria-label="UnEarth Photos home"><img src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos"></a>
+    <nav aria-label="Page sections">
+      <a href="#landscape">Models</a><a href="#bakeoffs">Bake-offs</a><a href="#stack">Final stack</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="assets/model-journey-hero.png" alt="Photo memories flowing through local AI layers into an organized searchable library">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">MODEL BUILD · LOCAL BY DESIGN</p>
+        <h1>We didn’t choose<br><em>one</em> AI model.</h1>
+        <p>We built a private, measured stack—fast search first, richer understanding over time.</p>
+        <a class="jump" href="#landscape">Explore the decisions</a>
+      </div>
+      <div class="hero-stat"><strong>52,705</strong><span>photos indexed locally</span></div>
+    </section>
+
+    <section class="intro band">
+      <p class="kicker">THE CORE IDEA</p>
+      <h2>Different jobs need different intelligence.</h2>
+      <div class="three-jobs">
+        <article><span class="job-icon search-icon"></span><b>Find</b><p>Turn every image into a compact searchable fingerprint.</p></article>
+        <article><span class="job-icon describe-icon"></span><b>Describe</b><p>Capture visible detail for deeper retrieval and stories.</p></article>
+        <article><span class="job-icon build-icon"></span><b>Build</b><p>Use larger development models without shipping them to users.</p></article>
+      </div>
+    </section>
+
+    <section id="landscape" class="landscape band dark">
+      <div class="section-head"><div><p class="kicker">THE MODEL LANDSCAPE</p><h2>Nine candidates.<br>Three distinct jobs.</h2></div><p>No model advanced on reputation alone. Each had to earn its place on quality, speed, memory, licensing, privacy and Mac readiness.</p></div>
+      <div class="model-grid">
+        <div class="lane-label cyan">SEARCH ENCODERS</div>
+        <article class="model-card selected"><span>SELECTED</span><h3>LAION CLIP B/32</h3><p>Fast, compact, already native.</p><div class="meter"><i style="--w:92%"></i></div><small>243–245 images/sec*</small></article>
+        <article class="model-card challenger"><span>CHALLENGER</span><h3>Google SigLIP2</h3><p>Stronger deep ranking; heavier runtime.</p><div class="meter"><i style="--w:28%"></i></div><small>70 images/sec*</small></article>
+
+        <div class="lane-label amber">PHOTO DESCRIBERS</div>
+        <article class="model-card"><span>REFERENCE</span><h3>Qwen3-VL 2B</h3><p>Detailed baseline; too slow for every photo.</p></article>
+        <article class="model-card eliminated"><span>ELIMINATED</span><h3>SmolVLM2 500M</h3><p>2× faster, but the detail loss was too high.</p></article>
+        <article class="model-card eliminated"><span>ELIMINATED</span><h3>Florence-2 Large</h3><p>Strong candidate; packaging complexity.</p></article>
+        <article class="model-card winner"><span>FINAL SELECTION</span><h3>InternVL3 1B</h3><p>Best balance for a packaged local engine.</p></article>
+        <article class="model-card eliminated"><span>ELIMINATED</span><h3>LFM2-VL 450M</h3><p>Commercial terms complicated distribution.</p></article>
+        <article class="model-card barred"><span>LICENSE STOP</span><h3>MobileCLIP2 / FastVLM</h3><p>Not eligible for commercial product development.</p></article>
+
+        <div class="lane-label coral">DEVELOPMENT WORKERS</div>
+        <article class="model-card dev"><span>DEV ONLY</span><h3>Qwen3.5 9B / 27B</h3><p>Evaluation and synthesis—not bundled.</p></article>
+        <article class="model-card dev"><span>DEV ONLY</span><h3>Qwen3-Coder 30B</h3><p>Engineering assistance—not bundled.</p></article>
+      </div>
+      <p class="footnote">*Generated-image benchmark; native full-library throughput includes photo access, decoding and persistence.</p>
+    </section>
+
+    <section id="bakeoffs" class="bakeoffs band">
+      <p class="kicker">THE KEY BAKE-OFFS</p><h2>Measured in rounds.<br>Eliminated with evidence.</h2>
+      <div class="rounds">
+        <article class="round"><div class="round-no">01</div><div><small>SEARCH · 240 IMAGES / 24 QUERIES</small><h3>CLIP vs SigLIP2</h3><p>Both nailed the easy results. CLIP was <strong>3.5× faster</strong> and about <strong>60% smaller</strong>, with a native Mac path already proven.</p><div class="verdict">CLIP → operational baseline</div></div></article>
+        <article class="round"><div class="round-no">02</div><div><small>CAPTIONS · 2,500 PAIRED PHOTOS</small><h3>Qwen vs Smol</h3><p>Smol nearly doubled speed. Stronger local judges still preferred Qwen in <strong>98.74%</strong> of non-split decisions.</p><div class="verdict">Smol → speed win, quality loss</div></div></article>
+        <article class="round"><div class="round-no">03</div><div><small>PACKAGING · MULTI-STAGE SHORTLIST</small><h3>Florence vs InternVL vs LFM</h3><p>Fixed cohorts, pinned versions, restart tests, memory guards and license review. InternVL advanced to a self-contained sandbox proof.</p><div class="verdict">InternVL → packaged engine</div></div></article>
+      </div>
+    </section>
+
+    <section class="gates band ink">
+      <div class="section-head"><div><p class="kicker">THE ELIMINATION GATES</p><h2>A model had to pass<br>the whole course.</h2></div><p>A dazzling demo was never enough. One failure at a hard gate stopped expansion.</p></div>
+      <div class="gate-flow" aria-label="Model elimination criteria workflow">
+        <div><b>01</b><span>Visible quality</span><small>Useful detail, fewer unsupported claims</small></div>
+        <i></i><div><b>02</b><span>Speed & memory</span><small>Real Mac limits, sustained workloads</small></div>
+        <i></i><div><b>03</b><span>Privacy</span><small>Local inference, content-free logs</small></div>
+        <i></i><div><b>04</b><span>License</span><small>Exact checkpoint can ship commercially</small></div>
+        <i></i><div><b>05</b><span>Packaging</span><small>Signed, sandboxed, restartable</small></div>
+      </div>
+    </section>
+
+    <section class="progressive band">
+      <div class="section-head"><div><p class="kicker">THE PRODUCT BREAKTHROUGH</p><h2>Change the workflow,<br>not just the model.</h2></div><p>Rich descriptions are valuable—but too slow as a first-run requirement. So UnEarth reveals value in layers.</p></div>
+      <div class="pipeline">
+        <div class="pipe-step"><strong>1</strong><span>Inventory</span><small>What exists?</small></div>
+        <div class="pipe-line"><i></i></div>
+        <div class="pipe-step"><strong>2</strong><span>Metadata</span><small>When and where?</small></div>
+        <div class="pipe-line"><i></i></div>
+        <div class="pipe-step active"><strong>3</strong><span>CLIP search</span><small>Find it now</small></div>
+        <div class="pipe-line"><i></i></div>
+        <div class="pipe-step"><strong>4</strong><span>Group & rank</span><small>Choose representatives</small></div>
+        <div class="pipe-line"><i></i></div>
+        <div class="pipe-step gold"><strong>5</strong><span>InternVL detail</span><small>Enrich what matters</small></div>
+      </div>
+      <div class="speed-card"><div><strong>37 min</strong><span>to process a 5,000-photo progressive cohort</span></div><div><strong>8,090/hr</strong><span>effective library rate at 20% description coverage</span></div></div>
+    </section>
+
+    <section id="stack" class="final-stack band dark">
+      <p class="kicker">THE FINAL DEVELOPMENT STACK</p><h2>Fast first. Rich later.<br>Private throughout.</h2>
+      <div class="stack-visual">
+        <div class="stack-layer user"><small>USER EXPERIENCE</small><b>Search · Discover · Stories · Organize</b></div>
+        <div class="stack-layer enrich"><small>RICH LOCAL UNDERSTANDING</small><b>InternVL3 1B</b><span>selected photos · background enrichment</span></div>
+        <div class="stack-layer retrieve"><small>FAST LOCAL RETRIEVAL</small><b>LAION CLIP B/32</b><span>every eligible photo · immediate search</span></div>
+        <div class="stack-layer source"><small>READ-ONLY FOUNDATION</small><b>Apple Photos + local metadata</b><span>hidden and recently deleted excluded</span></div>
+      </div>
+      <div class="proof-strip">
+        <div><b>52,705</b><span>photos indexed</span></div><div><b>~336 MB</b><span>full local index</span></div><div><b>3 launches</b><span>clean sandbox proof</span></div><div><b>0 network</b><span>permission in runtime test</span></div>
+      </div>
+    </section>
+
+    <section class="close band">
+      <p class="kicker">THE OUTCOME</p>
+      <h2>Not a model demo.<br>A private intelligence system.</h2>
+      <p>Every choice can be measured, replaced and improved—without compromising the memories it exists to protect.</p>
+      <a class="jump dark-button" href="#top">Return to top</a>
+    </section>
+  </main>
+  <footer><a href="../"><img src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos"></a><p>Model development story · 2026</p></footer>
+</body>
+</html>
