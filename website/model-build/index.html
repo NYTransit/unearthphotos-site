@@ -16,6 +16,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <title>Model Build — UnEarth Photos</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="faces.css">
   <style>
     .brand{display:block;width:190px;color:inherit;text-decoration:none}
     .brand img{display:block;width:100%;height:auto}
@@ -29,7 +30,7 @@
   <header class="nav">
     <a class="brand" href="../" aria-label="UnEarth Photos home"><img src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos"></a>
     <nav aria-label="Page sections">
-      <a href="#landscape">Models</a><a href="#bakeoffs">Bake-offs</a><a href="#stack">Final stack</a>
+      <a href="#landscape">Models</a><a href="#bakeoffs">Bake-offs</a><a href="#people">People</a><a href="#stack">Final stack</a>
     </nav>
   </header>
 
@@ -112,6 +113,64 @@
         <div class="pipe-step gold"><strong>5</strong><span>InternVL detail</span><small>Enrich what matters</small></div>
       </div>
       <div class="speed-card"><div><strong>37 min</strong><span>to process a 5,000-photo progressive cohort</span></div><div><strong>8,090/hr</strong><span>effective library rate at 20% description coverage</span></div></div>
+    </section>
+
+    <section id="people" class="people-local band">
+      <div class="people-heading">
+        <div><p class="kicker">V8 · PEOPLE, PROCESSED LOCALLY</p><h2>Recognize the pattern.<br><em>Never export the person.</em></h2></div>
+        <p>Face regions, mathematical fingerprints and review decisions stay on the Mac. The system suggests recurring people; the user remains the authority.</p>
+      </div>
+
+      <div class="face-workflow" aria-label="Local face matching workflow">
+        <article class="face-stage visual-stage">
+          <span class="stage-label">VISIBLE PHOTO</span>
+          <div class="synthetic-photo"><span class="face-box face-one"></span><span class="face-box face-two"></span></div>
+          <b>Find face regions</b><small>Apple Vision alignment</small>
+        </article>
+        <span class="flow-link" aria-hidden="true"></span>
+        <article class="face-stage fingerprint-stage">
+          <span class="stage-label">LOCAL VECTOR</span>
+          <div class="faceprint" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <b>Compare appearance</b><small>SFace development baseline</small>
+        </article>
+        <span class="flow-link" aria-hidden="true"></span>
+        <article class="face-stage cluster-stage">
+          <span class="stage-label">BOUNDED EVIDENCE</span>
+          <div class="date-cluster" aria-hidden="true"><i>’12</i><i>’17</i><i>’21</i><i>’26</i></div>
+          <b>Link across days</b><small>D1 requires repeated support</small>
+        </article>
+        <span class="flow-link" aria-hidden="true"></span>
+        <article class="face-stage confirm-stage">
+          <span class="stage-label">HUMAN DECISION</span>
+          <div class="decision-card"><i>✓</i><span>Confirm</span><i>×</i><span>Correct</span></div>
+          <b>User stays in control</b><small>Names remain optional</small>
+        </article>
+      </div>
+
+      <div class="face-bakeoff">
+        <div class="bakeoff-copy"><p class="kicker">THE FACE ENCODER BAKE-OFF</p><h3>SFace held the lead.</h3><p>At the same measured false-match budget, SFace recovered more same-person pairs than dlib—including more pairs separated by five years or longer.</p><small>One-library development evidence; not a population-accuracy or shipping claim.</small></div>
+        <div class="comparison-bars" aria-label="SFace and dlib comparison">
+          <div><span>SFace</span><i><b style="--bar:37%"></b></i><strong>37 / 99</strong><small>same-person pairs accepted</small></div>
+          <div class="muted-bar"><span>dlib</span><i><b style="--bar:20%"></b></i><strong>20 / 99</strong><small>same-person pairs accepted</small></div>
+          <p>Equal budget: <strong>2 / 279</strong> different-person comparisons accepted by each encoder.</p>
+        </div>
+      </div>
+
+      <div class="abstain-panel">
+        <div class="abstain-number"><strong>0</strong><span>wrong assignments</span></div>
+        <div class="abstain-copy"><p class="kicker">CONFIDENCE MEANS KNOWING WHEN TO STOP</p><h3>Five correct. Thirteen abstained.</h3><p>In a chronological two-reference check, the local matcher made five correct assignments and declined thirteen uncertain ones. The ten queries without enough prior evidence all abstained.</p></div>
+        <div class="abstain-dots" aria-label="Five correct assignments and thirteen abstentions">
+          <div class="correct"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="abstained"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <small><b></b> Correct <b></b> Abstained</small>
+        </div>
+      </div>
+
+      <div class="face-guardrails">
+        <article><span>LOCAL</span><b>No face data in cloud diagnostics</b><p>Face boxes, vectors, names and captions stay out of telemetry and support artifacts.</p></article>
+        <article><span>CORRECTABLE</span><b>Every association can be changed</b><p>Unlinking removes its search contribution; deleting an app person leaves Photos untouched.</p></article>
+        <article><span>HUMBLE</span><b>No relationship guessing</b><p>Co-appearance is a search signal—not proof of identity, family role, birthday or relationship.</p></article>
+      </div>
     </section>
 
     <section id="stack" class="final-stack band dark">
