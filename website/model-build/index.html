@@ -74,7 +74,7 @@
           <article class="model-card contender"><span>REFERENCE CONTENDER</span><h3>Qwen3-VL 2B</h3><p>Detailed baseline; too slow for every photo.</p></article>
           <article class="model-card eliminated"><span>ELIMINATED</span><h3>SmolVLM2 500M</h3><p>2× faster, but the detail loss was too high.</p></article>
           <article class="model-card eliminated"><span>ELIMINATED</span><h3>Florence-2 Large</h3><p>Strong candidate; packaging complexity.</p></article>
-          <article class="model-card eliminated"><span>ELIMINATED</span><h3>LFM2-VL 450M</h3><p>Commercial terms complicated distribution.</p></article>
+          <article class="model-card eliminated"><span>ELIMINATED</span><h3>LFM2-VL 450M</h3><p>More verbose, less grounded, and unexpectedly heavy for a 450M model.</p></article>
         </div></div>
 
         <div class="model-lane"><div class="lane-label mint">PEOPLE INTELLIGENCE</div><div class="lane-cards four-up">
@@ -179,13 +179,24 @@
 
     <section id="stack" class="final-stack band dark">
       <p class="kicker">THE FINAL DEVELOPMENT STACK</p><h2>Fast first. Rich later.<br>Private throughout.</h2>
-      <div class="stack-visual">
-        <div class="stack-layer user"><small>USER EXPERIENCE</small><b>Search · Discover · Stories · Organize</b></div>
-        <div class="stack-layer enrich"><small>RICH LOCAL UNDERSTANDING</small><b>InternVL3 1B</b><span>selected photos · background enrichment</span></div>
-        <div class="stack-layer people-layer"><small>LOCAL PEOPLE INTELLIGENCE</small><b>Vision + SFace + D1</b><span>suggestions · confirmation · correction</span></div>
-        <div class="stack-layer context-layer"><small>PLACE + TIME EVIDENCE</small><b>GPS + GeoNames + local POI</b><span>visits · recurrence · bounded context</span></div>
-        <div class="stack-layer retrieve"><small>FAST LOCAL RETRIEVAL</small><b>LAION CLIP B/32</b><span>every eligible photo · immediate search</span></div>
-        <div class="stack-layer source"><small>READ-ONLY FOUNDATION</small><b>Apple Photos + local metadata</b><span>hidden and recently deleted excluded</span></div>
+      <div class="stack-visual system-map" aria-label="Final local intelligence architecture">
+        <div class="stack-cap">
+          <small>WHAT YOU EXPERIENCE</small>
+          <b>Search <i>·</i> Discover <i>·</i> Stories <i>·</i> Organize</b>
+        </div>
+        <div class="stack-connector" aria-hidden="true"></div>
+        <div class="stack-modules">
+          <article class="stack-module retrieval-module"><small>FAST RETRIEVAL</small><b>LAION CLIP B/32</b><span>Every eligible photo · immediate search</span></article>
+          <article class="stack-module detail-module"><small>RICH DETAIL</small><b>InternVL3 1B</b><span>Selected photos · background enrichment</span></article>
+          <article class="stack-module people-module"><small>PEOPLE</small><b>Vision + SFace + D1</b><span>Suggest · confirm · correct</span></article>
+          <article class="stack-module place-module"><small>PLACE + TIME</small><b>GPS + GeoNames + local POI</b><span>Visits · recurrence · bounded context</span></article>
+        </div>
+        <div class="stack-connector" aria-hidden="true"></div>
+        <div class="stack-base">
+          <small>READ-ONLY FOUNDATION</small>
+          <b>Apple Photos + local metadata</b>
+          <span>Hidden and Recently Deleted always excluded</span>
+        </div>
       </div>
       <div class="proof-strip">
         <div><b>52,705</b><span>photos indexed</span></div><div><b>93.5%</b><span>visible assets with GPS evidence†</span></div><div><b>1,164/1,165</b><span>GPS clusters resolved locally</span></div><div><b>0 network</b><span>permission in sandbox runtime test</span></div>
