@@ -9,7 +9,7 @@
   <meta property="og:site_name" content="UnEarth Photos">
   <meta property="og:url" content="https://unearthphotos.app/model-build/">
   <meta property="og:title" content="Model Build — UnEarth Photos">
-  <meta property="og:description" content="Nine candidates, three bake-offs, and one private local-AI stack built for a lifetime of photos.">
+  <meta property="og:description" content="The models, geographic intelligence, bake-offs and progressive workflow behind a private photo understanding stack.">
   <meta property="og:image" content="https://unearthphotos.app/model-build/assets/model-journey-hero.jpg">
   <link rel="canonical" href="https://unearthphotos.app/model-build/">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
@@ -30,7 +30,7 @@
   <header class="nav">
     <a class="brand" href="../" aria-label="UnEarth Photos home"><img src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos"></a>
     <nav aria-label="Page sections">
-      <a href="#landscape">Models</a><a href="#bakeoffs">Bake-offs</a><a href="#people">People</a><a href="#stack">Final stack</a>
+      <a href="#landscape">Models</a><a href="#bakeoffs">Bake-offs</a><a href="#aha">First Aha</a><a href="#stack">Final stack</a>
     </nav>
   </header>
 
@@ -41,7 +41,7 @@
       <div class="hero-copy">
         <p class="eyebrow">MODEL BUILD · LOCAL BY DESIGN</p>
         <h1>We didn’t choose<br><em>one</em> AI model.</h1>
-        <p>We built a private, measured stack—fast search first, richer understanding over time.</p>
+        <p>We built a private, measured stack—matching each job to the right model, local dataset or deterministic tool.</p>
         <a class="jump" href="#landscape">Explore the decisions</a>
       </div>
       <div class="hero-stat"><strong>52,705</strong><span>photos indexed locally</span></div>
@@ -49,16 +49,19 @@
 
     <section class="intro band">
       <p class="kicker">THE CORE IDEA</p>
-      <h2>Different jobs need different intelligence.</h2>
+      <h2>The right model for the right job.</h2>
       <div class="three-jobs">
         <article><span class="job-icon search-icon"></span><b>Find</b><p>Turn every image into a compact searchable fingerprint.</p></article>
         <article><span class="job-icon describe-icon"></span><b>Describe</b><p>Capture visible detail for deeper retrieval and stories.</p></article>
+        <article><span class="job-icon people-icon"></span><b>Recognize</b><p>Suggest recurring people locally, with confirmation and correction.</p></article>
+        <article><span class="job-icon place-icon"></span><b>Locate</b><p>Combine GPS with an offline, versioned geographic index.</p></article>
+        <article><span class="job-icon time-icon"></span><b>Connect</b><p>Use time, place and visual evidence to surface moments—not invent facts.</p></article>
         <article><span class="job-icon build-icon"></span><b>Build</b><p>Use larger development models without shipping them to users.</p></article>
       </div>
     </section>
 
     <section id="landscape" class="landscape band dark">
-      <div class="section-head"><div><p class="kicker">THE MODEL LANDSCAPE</p><h2>Nine candidates.<br>Three distinct jobs.</h2></div><p>No model advanced on reputation alone. Each had to earn its place on quality, speed, memory, licensing, privacy and Mac readiness.</p></div>
+      <div class="section-head"><div><p class="kicker">THE INTELLIGENCE LANDSCAPE</p><h2>One stack.<br>Six distinct jobs.</h2></div><p>No model advanced on reputation alone—and not every problem needed a model. Each component had to earn its place on quality, speed, memory, licensing, privacy and Mac readiness.</p></div>
       <div class="model-grid">
         <div class="lane-label cyan">SEARCH ENCODERS</div>
         <article class="model-card selected"><span>SELECTED</span><h3>LAION CLIP B/32</h3><p>Fast, compact, already native.</p><div class="meter"><i style="--w:92%"></i></div><small>243–245 images/sec*</small></article>
@@ -71,6 +74,18 @@
         <article class="model-card winner"><span>FINAL SELECTION</span><h3>InternVL3 1B</h3><p>Best balance for a packaged local engine.</p></article>
         <article class="model-card eliminated"><span>ELIMINATED</span><h3>LFM2-VL 450M</h3><p>Commercial terms complicated distribution.</p></article>
         <article class="model-card barred"><span>LICENSE STOP</span><h3>MobileCLIP2 / FastVLM</h3><p>Not eligible for commercial product development.</p></article>
+
+        <div class="lane-label mint">PEOPLE INTELLIGENCE</div>
+        <article class="model-card face-selected"><span>DEVELOPMENT BASELINE</span><h3>Apple Vision + SFace</h3><p>Local alignment and appearance matching.</p></article>
+        <article class="model-card"><span>CONSERVATIVE MATCHER</span><h3>D1 grouping</h3><p>Requires support across distinct photo days.</p></article>
+        <article class="model-card eliminated"><span>CHALLENGER</span><h3>dlib ResNet</h3><p>Commercially usable; weaker in the paired test.</p></article>
+        <article class="model-card"><span>HUMAN LAYER</span><h3>Confirm · correct · remove</h3><p>Names optional. Relationships never guessed.</p></article>
+
+        <div class="lane-label green">PLACE + TIME CONTEXT</div>
+        <article class="model-card geo-selected"><span>LOCAL FOUNDATION</span><h3>PhotoKit GPS + time</h3><p>Validated source evidence, never a guessed location.</p></article>
+        <article class="model-card geo-selected"><span>OFFLINE LOOKUP</span><h3>GeoNames + geometry</h3><p>237,395 places; R-Tree and distance, no network.</p></article>
+        <article class="model-card"><span>SELECTIVE POI LAYER</span><h3>Local venue data</h3><p>Versioned and licensed; proximity stays a suggestion.</p></article>
+        <article class="model-card"><span>BOUNDED CONTEXT</span><h3>Public web / Apple Maps</h3><p>Optional presentation context—never a bulk private-data backend.</p></article>
 
         <div class="lane-label coral">DEVELOPMENT WORKERS</div>
         <article class="model-card dev"><span>DEV ONLY</span><h3>Qwen3.5 9B / 27B</h3><p>Evaluation and synthesis—not bundled.</p></article>
@@ -85,15 +100,17 @@
         <article class="round"><div class="round-no">01</div><div><small>SEARCH · 240 IMAGES / 24 QUERIES</small><h3>CLIP vs SigLIP2</h3><p>Both nailed the easy results. CLIP was <strong>3.5× faster</strong> and about <strong>60% smaller</strong>, with a native Mac path already proven.</p><div class="verdict">CLIP → operational baseline</div></div></article>
         <article class="round"><div class="round-no">02</div><div><small>CAPTIONS · 2,500 PAIRED PHOTOS</small><h3>Qwen vs Smol</h3><p>Smol nearly doubled speed. Stronger local judges still preferred Qwen in <strong>98.74%</strong> of non-split decisions.</p><div class="verdict">Smol → speed win, quality loss</div></div></article>
         <article class="round"><div class="round-no">03</div><div><small>PACKAGING · MULTI-STAGE SHORTLIST</small><h3>Florence vs InternVL vs LFM</h3><p>Fixed cohorts, pinned versions, restart tests, memory guards and license review. InternVL advanced to a self-contained sandbox proof.</p><div class="verdict">InternVL → packaged engine</div></div></article>
+        <article class="round face-round"><div class="round-no">04</div><div><small>PEOPLE · MATCHED FALSE-ACCEPT BUDGET</small><h3>SFace vs dlib</h3><p>SFace recovered <strong>37/99 same-person pairs</strong> versus dlib’s <strong>20/99</strong>, with each accepting 2/279 different-person comparisons at the measured operating point.</p><div class="verdict">SFace → development baseline</div></div></article>
+        <article class="round geo-round"><div class="round-no">05</div><div><small>PLACE · MODEL VS DETERMINISTIC EVIDENCE</small><h3>Offline index vs bulk map enrichment</h3><p>A model did not win this round. A versioned local index resolved <strong>1,164 of 1,165</strong> approximate GPS clusters and kept provider, distance and precision attached to every result.</p><div class="verdict">Local geography → durable place layer</div></div></article>
       </div>
     </section>
 
     <section class="gates band ink">
       <div class="section-head"><div><p class="kicker">THE ELIMINATION GATES</p><h2>A model had to pass<br>the whole course.</h2></div><p>A dazzling demo was never enough. One failure at a hard gate stopped expansion.</p></div>
       <div class="gate-flow" aria-label="Model elimination criteria workflow">
-        <div><b>01</b><span>Visible quality</span><small>Useful detail, fewer unsupported claims</small></div>
+        <div><b>01</b><span>Useful quality</span><small>Better retrieval, detail or context</small></div>
         <i></i><div><b>02</b><span>Speed & memory</span><small>Real Mac limits, sustained workloads</small></div>
-        <i></i><div><b>03</b><span>Privacy</span><small>Local inference, content-free logs</small></div>
+        <i></i><div><b>03</b><span>Privacy</span><small>Local inference; face vectors never enter cloud diagnostics</small></div>
         <i></i><div><b>04</b><span>License</span><small>Exact checkpoint can ship commercially</small></div>
         <i></i><div><b>05</b><span>Packaging</span><small>Signed, sandboxed, restartable</small></div>
       </div>
@@ -104,72 +121,54 @@
       <div class="pipeline">
         <div class="pipe-step"><strong>1</strong><span>Inventory</span><small>What exists?</small></div>
         <div class="pipe-line"><i></i></div>
-        <div class="pipe-step"><strong>2</strong><span>Metadata</span><small>When and where?</small></div>
+        <div class="pipe-step geo-step"><strong>2</strong><span>Place + time</span><small>Where? When? Repeated?</small></div>
         <div class="pipe-line"><i></i></div>
         <div class="pipe-step active"><strong>3</strong><span>CLIP search</span><small>Find it now</small></div>
         <div class="pipe-line"><i></i></div>
-        <div class="pipe-step"><strong>4</strong><span>Group & rank</span><small>Choose representatives</small></div>
+        <div class="pipe-step"><strong>4</strong><span>Group & rank</span><small>Visits, moments, breadth</small></div>
         <div class="pipe-line"><i></i></div>
-        <div class="pipe-step gold"><strong>5</strong><span>InternVL detail</span><small>Enrich what matters</small></div>
+        <div class="pipe-step people-step"><strong>5</strong><span>People</span><small>Suggest, then confirm</small></div>
+        <div class="pipe-line"><i></i></div>
+        <div class="pipe-step gold"><strong>6</strong><span>InternVL detail</span><small>Enrich what matters</small></div>
       </div>
-      <div class="speed-card"><div><strong>37 min</strong><span>to process a 5,000-photo progressive cohort</span></div><div><strong>8,090/hr</strong><span>effective library rate at 20% description coverage</span></div></div>
+      <div class="speed-card"><div><strong>37 min</strong><span>to process a measured 5,000-photo progressive cohort</span></div><div><strong>300</strong><span>searchable photos in the successful first-run rehearsal</span></div></div>
+      <div class="context-proof">
+        <div class="map-visual" aria-label="Offline location intelligence workflow"><span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span><i></i></div>
+        <div><p class="kicker">PLACE IS EVIDENCE, NOT A LABEL</p><h3>50,143 GPS-tagged photos. 1,164 clusters resolved locally.</h3><p>Coordinates and capture time create an immediate scaffold: cities, regions, coastlines, recurring visits and unusually active days. Visual matches stay independent, so “beach in Hawaii” needs both beach evidence and Hawaii evidence.</p><small>Private aggregate validation across 53,634 visible assets. Missing GPS remains unknown—not “away.” Venue proximity is a suggestion, never proof.</small></div>
+      </div>
+      <div class="people-proof">
+        <div class="people-visual"><div class="synthetic-photo"><span class="face-box face-one"></span><span class="face-box face-two"></span></div><p><b>Photo</b><i></i><b>Vision</b><i></i><b>SFace</b><i></i><b>D1</b><i></i><b>You</b></p></div>
+        <div><p class="kicker">LOCAL PEOPLE MATCHING · DEVELOPMENT EVIDENCE</p><h3>Five correct. Thirteen abstained. Zero wrong.</h3><p>In a chronological two-reference check, the matcher declined uncertain cases instead of forcing an identity. Face boxes, vectors and names stay local; every association can be corrected or removed.</p><small>One-library diagnostic, not a production-accuracy claim. Co-appearance never becomes a guessed relationship.</small></div>
+      </div>
     </section>
 
-    <section id="people" class="people-local band">
-      <div class="people-heading">
-        <div><p class="kicker">V8 · PEOPLE, PROCESSED LOCALLY</p><h2>Recognize the pattern.<br><em>Never export the person.</em></h2></div>
-        <p>Face regions, mathematical fingerprints and review decisions stay on the Mac. The system suggests recurring people; the user remains the authority.</p>
+    <section id="aha" class="aha band ink">
+      <div class="section-head"><div><p class="kicker">TIME TO FIRST AHA</p><h2>Useful before<br>the library is finished.</h2></div><p>The workflow was redesigned around progressive value. “First Aha” is measured as a user outcome—not inferred from encoder speed.</p></div>
+      <div class="aha-track">
+        <article><b>01</b><span>FIRST USABILITY</span><h3>See the shape</h3><p>Inventory, dates and local place context appear first.</p></article>
+        <i></i>
+        <article><b>02</b><span>FIRST SEARCH</span><h3>Find something real</h3><p>The first 100–300 diverse photos become searchable while indexing continues.</p></article>
+        <i></i>
+        <article><b>03</b><span>FIRST AHA</span><h3>Surface a surprise</h3><p>A credible discovery: a recurring place, forgotten visit or meaningful visual connection.</p></article>
+        <i></i>
+        <article><b>04</b><span>GROWING VALUE</span><h3>Enrich selectively</h3><p>People, context and rich descriptions deepen the moments that matter.</p></article>
       </div>
+      <div class="measurement-note"><b>Measured now</b><span>300 searchable photos, usable during indexing, reopened successfully.</span><b>Measure next</b><span>Elapsed time to inventory/place, first useful result, first credible discovery and 1K/5K/10K coverage.</span></div>
+    </section>
 
-      <div class="face-workflow" aria-label="Local face matching workflow">
-        <article class="face-stage visual-stage">
-          <span class="stage-label">VISIBLE PHOTO</span>
-          <div class="synthetic-photo"><span class="face-box face-one"></span><span class="face-box face-two"></span></div>
-          <b>Find face regions</b><small>Apple Vision alignment</small>
-        </article>
-        <span class="flow-link" aria-hidden="true"></span>
-        <article class="face-stage fingerprint-stage">
-          <span class="stage-label">LOCAL VECTOR</span>
-          <div class="faceprint" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <b>Compare appearance</b><small>SFace development baseline</small>
-        </article>
-        <span class="flow-link" aria-hidden="true"></span>
-        <article class="face-stage cluster-stage">
-          <span class="stage-label">BOUNDED EVIDENCE</span>
-          <div class="date-cluster" aria-hidden="true"><i>’12</i><i>’17</i><i>’21</i><i>’26</i></div>
-          <b>Link across days</b><small>D1 requires repeated support</small>
-        </article>
-        <span class="flow-link" aria-hidden="true"></span>
-        <article class="face-stage confirm-stage">
-          <span class="stage-label">HUMAN DECISION</span>
-          <div class="decision-card"><i>✓</i><span>Confirm</span><i>×</i><span>Correct</span></div>
-          <b>User stays in control</b><small>Names remain optional</small>
-        </article>
+    <section class="suggestions band">
+      <div class="section-head"><div><p class="kicker">WHAT THE STACK CAN SUGGEST NEXT</p><h2>More evidence.<br>Better prompts.</h2></div><p>Suggestions get stronger by combining independent signals—never by turning a guess into a fact.</p></div>
+      <div class="suggestion-flow">
+        <article><span>VISUAL</span><b>What is visible?</b><p>Scenes, objects, text and similarity.</p></article><i>+</i>
+        <article><span>PLACE + TIME</span><b>What recurs?</b><p>Visits, rare destinations, active days and traditions.</p></article><i>+</i>
+        <article><span>PEOPLE</span><b>Who may appear?</b><p>Confirmed identities and cautious unknowns.</p></article><i>→</i>
+        <article class="suggestion-result"><span>EDITABLE OUTPUT</span><b>“A trip worth revisiting?”</b><p>Explainable collection, story or rediscovery suggestions.</p></article>
       </div>
-
-      <div class="face-bakeoff">
-        <div class="bakeoff-copy"><p class="kicker">THE FACE ENCODER BAKE-OFF</p><h3>SFace held the lead.</h3><p>At the same measured false-match budget, SFace recovered more same-person pairs than dlib—including more pairs separated by five years or longer.</p><small>One-library development evidence; not a population-accuracy or shipping claim.</small></div>
-        <div class="comparison-bars" aria-label="SFace and dlib comparison">
-          <div><span>SFace</span><i><b style="--bar:37%"></b></i><strong>37 / 99</strong><small>same-person pairs accepted</small></div>
-          <div class="muted-bar"><span>dlib</span><i><b style="--bar:20%"></b></i><strong>20 / 99</strong><small>same-person pairs accepted</small></div>
-          <p>Equal budget: <strong>2 / 279</strong> different-person comparisons accepted by each encoder.</p>
-        </div>
-      </div>
-
-      <div class="abstain-panel">
-        <div class="abstain-number"><strong>0</strong><span>wrong assignments</span></div>
-        <div class="abstain-copy"><p class="kicker">CONFIDENCE MEANS KNOWING WHEN TO STOP</p><h3>Five correct. Thirteen abstained.</h3><p>In a chronological two-reference check, the local matcher made five correct assignments and declined thirteen uncertain ones. The ten queries without enough prior evidence all abstained.</p></div>
-        <div class="abstain-dots" aria-label="Five correct assignments and thirteen abstentions">
-          <div class="correct"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="abstained"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <small><b></b> Correct <b></b> Abstained</small>
-        </div>
-      </div>
-
-      <div class="face-guardrails">
-        <article><span>LOCAL</span><b>No face data in cloud diagnostics</b><p>Face boxes, vectors, names and captions stay out of telemetry and support artifacts.</p></article>
-        <article><span>CORRECTABLE</span><b>Every association can be changed</b><p>Unlinking removes its search contribution; deleting an app person leaves Photos untouched.</p></article>
-        <article><span>HUMBLE</span><b>No relationship guessing</b><p>Co-appearance is a search signal—not proof of identity, family role, birthday or relationship.</p></article>
+      <div class="future-cards">
+        <article><b>Rare + recurring places</b><p>Balance uncommon destinations with places revisited across years.</p></article>
+        <article><b>Event support</b><p>Use independent neighboring frames without letting one large group overwhelm the result.</p></article>
+        <article><b>Conversational intent</b><p>Distinguish “vacation times” from photographed clocks and signs.</p></article>
+        <article><b>Human correction loop</b><p>Confirm, edit or reject; retain provenance and never silently retrain.</p></article>
       </div>
     </section>
 
@@ -178,12 +177,15 @@
       <div class="stack-visual">
         <div class="stack-layer user"><small>USER EXPERIENCE</small><b>Search · Discover · Stories · Organize</b></div>
         <div class="stack-layer enrich"><small>RICH LOCAL UNDERSTANDING</small><b>InternVL3 1B</b><span>selected photos · background enrichment</span></div>
+        <div class="stack-layer people-layer"><small>LOCAL PEOPLE INTELLIGENCE</small><b>Vision + SFace + D1</b><span>suggestions · confirmation · correction</span></div>
+        <div class="stack-layer context-layer"><small>PLACE + TIME EVIDENCE</small><b>GPS + GeoNames + local POI</b><span>visits · recurrence · bounded context</span></div>
         <div class="stack-layer retrieve"><small>FAST LOCAL RETRIEVAL</small><b>LAION CLIP B/32</b><span>every eligible photo · immediate search</span></div>
         <div class="stack-layer source"><small>READ-ONLY FOUNDATION</small><b>Apple Photos + local metadata</b><span>hidden and recently deleted excluded</span></div>
       </div>
       <div class="proof-strip">
-        <div><b>52,705</b><span>photos indexed</span></div><div><b>~336 MB</b><span>full local index</span></div><div><b>3 launches</b><span>clean sandbox proof</span></div><div><b>0 network</b><span>permission in runtime test</span></div>
+        <div><b>52,705</b><span>photos indexed</span></div><div><b>93.5%</b><span>visible assets with GPS evidence†</span></div><div><b>1,164/1,165</b><span>GPS clusters resolved locally</span></div><div><b>0 network</b><span>permission in sandbox runtime test</span></div>
       </div>
+      <p class="stack-note">†50,143 of 53,634 visible assets in the private geographic validation; the 52,705 figure is a separate progressive-index cohort.</p>
     </section>
 
     <section class="close band">
