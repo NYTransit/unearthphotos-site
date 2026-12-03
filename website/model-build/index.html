@@ -9,7 +9,7 @@
   <meta property="og:site_name" content="UnEarth Photos">
   <meta property="og:url" content="https://unearthphotos.app/model-build/">
   <meta property="og:title" content="Model Build — UnEarth Photos">
-  <meta property="og:description" content="The models, geographic intelligence, bake-offs and progressive workflow behind a private photo understanding stack.">
+  <meta property="og:description" content="Thirteen candidates, four model jobs, and one private local intelligence stack built for a lifetime of photos.">
   <meta property="og:image" content="https://unearthphotos.app/model-build/assets/model-journey-hero.jpg">
   <link rel="canonical" href="https://unearthphotos.app/model-build/">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
@@ -61,7 +61,7 @@
     </section>
 
     <section id="landscape" class="landscape band dark">
-      <div class="section-head"><div><p class="kicker">THE INTELLIGENCE LANDSCAPE</p><h2>One stack.<br>Six distinct jobs.</h2></div><p>No model advanced on reputation alone—and not every problem needed a model. Each component had to earn its place on quality, speed, memory, licensing, privacy and Mac readiness.</p></div>
+      <div class="section-head"><div><p class="kicker">THE INTELLIGENCE LANDSCAPE</p><h2>13 candidates.<br>Four model jobs.</h2></div><p>Search, description, people and development each demanded different intelligence. Place and time add a fifth evidence layer—but not another AI model contest.</p></div>
       <div class="model-grid">
         <div class="lane-label cyan">SEARCH ENCODERS</div>
         <article class="model-card selected"><span>SELECTED</span><h3>LAION CLIP B/32</h3><p>Fast, compact, already native.</p><div class="meter"><i style="--w:92%"></i></div><small>243–245 images/sec*</small></article>
@@ -73,13 +73,14 @@
         <article class="model-card eliminated"><span>ELIMINATED</span><h3>Florence-2 Large</h3><p>Strong candidate; packaging complexity.</p></article>
         <article class="model-card winner"><span>FINAL SELECTION</span><h3>InternVL3 1B</h3><p>Best balance for a packaged local engine.</p></article>
         <article class="model-card eliminated"><span>ELIMINATED</span><h3>LFM2-VL 450M</h3><p>Commercial terms complicated distribution.</p></article>
-        <article class="model-card barred"><span>LICENSE STOP</span><h3>MobileCLIP2 / FastVLM</h3><p>Not eligible for commercial product development.</p></article>
+        <article class="model-card barred"><span>LICENSE STOP</span><h3>MobileCLIP2</h3><p>Not eligible for commercial product development.</p></article>
+        <article class="model-card barred"><span>LICENSE STOP</span><h3>FastVLM</h3><p>Not eligible for commercial product development.</p></article>
 
         <div class="lane-label mint">PEOPLE INTELLIGENCE</div>
-        <article class="model-card face-selected"><span>DEVELOPMENT BASELINE</span><h3>Apple Vision + SFace</h3><p>Local alignment and appearance matching.</p></article>
-        <article class="model-card"><span>CONSERVATIVE MATCHER</span><h3>D1 grouping</h3><p>Requires support across distinct photo days.</p></article>
-        <article class="model-card eliminated"><span>CHALLENGER</span><h3>dlib ResNet</h3><p>Commercially usable; weaker in the paired test.</p></article>
-        <article class="model-card"><span>HUMAN LAYER</span><h3>Confirm · correct · remove</h3><p>Names optional. Relationships never guessed.</p></article>
+        <article class="model-card face-selected"><span>WINNER · TESTED</span><h3>OpenCV SFace</h3><p>Best measured recovery at the matched false-accept budget.</p></article>
+        <article class="model-card eliminated"><span>TESTED CHALLENGER</span><h3>dlib ResNet v1</h3><p>Commercially usable; weaker in the paired local test.</p></article>
+        <article class="model-card"><span>SHORTLISTED</span><h3>Intel FP16</h3><p>Compact re-identification candidate with Apache 2.0 terms.</p></article>
+        <article class="model-card"><span>SHORTLISTED</span><h3>SeetaFace6 full</h3><p>Larger independent encoder for cross-age evaluation.</p></article>
 
         <div class="lane-label green">PLACE + TIME CONTEXT</div>
         <article class="model-card geo-selected"><span>LOCAL FOUNDATION</span><h3>PhotoKit GPS + time</h3><p>Validated source evidence, never a guessed location.</p></article>
@@ -91,7 +92,7 @@
         <article class="model-card dev"><span>DEV ONLY</span><h3>Qwen3.5 9B / 27B</h3><p>Evaluation and synthesis—not bundled.</p></article>
         <article class="model-card dev"><span>DEV ONLY</span><h3>Qwen3-Coder 30B</h3><p>Engineering assistance—not bundled.</p></article>
       </div>
-      <p class="footnote">*Generated-image benchmark; native full-library throughput includes photo access, decoding and persistence.</p>
+      <p class="footnote">*Generated-image benchmark; native full-library throughput includes photo access, decoding and persistence. Candidate count: 2 search + 7 description + 4 face. SFace and dlib were locally tested; Intel and SeetaFace were shortlisted through checkpoint, size and license review.</p>
     </section>
 
     <section id="bakeoffs" class="bakeoffs band">
