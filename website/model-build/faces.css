@@ -40,3 +40,41 @@
 .next-evidence b{color:var(--amber);font-size:.68rem;letter-spacing:.13em;margin-right:.4rem}.next-evidence i{width:3px;height:3px;border-radius:50%;background:var(--coral)}
 @media(max-width:800px){.tool-rail{grid-template-columns:1fr 1fr}.tool-rail p{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,.13)}.tool-rail div:nth-of-type(odd){border-left:0}.tool-rail div:nth-of-type(n+3){border-top:1px solid rgba(255,255,255,.13)}}
 @media(max-width:700px){.stack-cap,.stack-base{grid-template-columns:1fr;gap:.45rem}.stack-cap b{font-size:1.05rem}.stack-modules{grid-template-columns:1fr}.stack-module{min-height:135px}.next-evidence{flex-wrap:wrap}.next-evidence b{width:100%}}
+.intro h2 em {
+  color: #08756e;
+  font-style: normal;
+}
+.intro h2 em:last-child {
+  color: #9a531f;
+}
+.intro .three-jobs article, #workflow .pipe-step {
+  --accent: #36a8bc;
+  --tint: #9de8f2;
+}
+.intro .three-jobs article:nth-child(6n+2), #workflow .pipe-step:nth-child(3) {
+  --accent: #59965a;
+  --tint: #b7e4a9;
+}
+.intro .three-jobs article:nth-child(6n+3), #workflow .pipe-step:nth-child(5) {
+  --accent: #238c7f;
+  --tint: #8fe6d5;
+}
+.intro .three-jobs article:nth-child(6n+4), #workflow .pipe-step:nth-child(7) {
+  --accent: #637fc5;
+  --tint: #b9ccff;
+}
+.intro .three-jobs article:nth-child(6n+5), #workflow .pipe-step:nth-child(9) {
+  --accent: #c96a60;
+  --tint: #ffc0ae;
+}
+.intro .three-jobs article:nth-child(6n+6), #workflow .pipe-step:nth-child(11) {
+  --accent: #bc8132;
+  --tint: #ffd082;
+}
+.intro .three-jobs article {
+  border-top: 2px solid var(--accent);
+}
+.intro .job-icon, #workflow .pipe-step strong {
+  border: 1px solid var(--accent);
+  background: radial-gradient(circle at 32% 24%, #fff9, transparent 65%), var(--tint);
+}
