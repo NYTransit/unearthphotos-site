@@ -29,6 +29,9 @@ class Downloads(unittest.TestCase):
 
     def test_single_and_empty(self):
         raw = PAGE.read_text()
+        populated = render(raw, [fixture(10)])
+        self.assertEqual(render(populated, []), render(raw, []))
+        self.assertEqual(render(populated, [fixture(10)]), populated)
         self.assertNotIn(".dmg\"", render(raw, []))
         self.assertIn('class="empty"', render(raw, []))
         self.assertNotIn("Oldest to newest", render(raw, [fixture(12)]))

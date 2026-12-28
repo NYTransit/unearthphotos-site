@@ -66,13 +66,15 @@ def render(template, releases):
     if template.count(START) != 1 or template.count(END) != 1:
         raise ValueError("Expected one downloads section")
     builds = newest(releases)
-    if not builds:
-        # Always start with the checked-in empty template in a fresh Pages checkout.
-        if 'class="empty"' not in template:
-            raise ValueError("Reset to the empty template before removing all builds")
-        return template
     top, body = template.split(START)
     _, bottom = body.split(END)
+    if not builds:
+        return top + START + '''
+      <div class="empty">
+        <h2>We’re getting the first download ready.</h2>
+        <p>When the Mac alpha is ready to share, you’ll find it here. Already invited? Keep this link.</p>
+      </div>
+      ''' + END + bottom
     parts = [top + START]
     if len(builds) > 1:
         parts.append('      <p class="order">Oldest to newest · <a href="#latest">Jump to the latest build ↓</a></p>')
@@ -93,11 +95,15 @@ def render(template, releases):
     return '\n'.join(parts + ['      </ol>', '      ' + END + bottom])
 
 
-def main():
+def published():
     data = subprocess.check_output([
         "gh", "api", "--paginate", "--slurp", f"repos/{REPO}/releases?per_page=100"
     ], timeout=90)
-    releases = [r for page in json.loads(data) for r in page]
+    return [r for page in json.loads(data) for r in page]
+
+
+def main():
+    releases = published()
     output = render(PAGE.read_text(encoding="utf-8"), releases)
     PAGE.write_text(output, encoding="utf-8")
     print("Mac alpha builds listed:", [b.number for b in newest(releases)])

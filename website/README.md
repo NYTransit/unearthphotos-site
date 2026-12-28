@@ -1,6 +1,6 @@
 # UnEarth website
 
-Static marketing site for `unearthphotos.app`, designed to deploy with GitHub Pages.
+Static marketing site for `unearthphotos.app`, served by Render from the website folder on main.
 
 ## Preview locally
 
@@ -12,7 +12,10 @@ Open <http://localhost:8000>.
 
 ## Deploy
 
-The `pages.yml` workflow uploads this directory and deploys it to GitHub Pages on pushes to `main`. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The included `CNAME` configures `unearthphotos.app`; point the domain's DNS records to GitHub Pages separately, then enable **Enforce HTTPS** after the certificate is issued.
+Render serves the apex and www domains. The Render service is
+`unearthphotos-site`. A green Pages run alone does not verify a production
+deploy. Compare the Render commit and the public page with the expected HTML.
+Do not change DNS or use a project backend for the static site.
 
 The beta contact currently uses `hello@unearthphotos.app`. Confirm that mailbox or forwarding exists before launch.
 
@@ -26,7 +29,7 @@ The beta contact currently uses `hello@unearthphotos.app`. Confirm that mailbox 
 
 ## Mac alpha downloads
 
-The stable address is <https://unearthphotos.app/alpha-download/>. GitHub Pages
+The stable address is <https://unearthphotos.app/alpha-download/>. The release tool
 builds it from the public prereleases of this website repository. The app
 source stays in the Mac repository. Installer files stay out of Git and Pages.
 No Tailscale connection or account is required by visitors. Anyone with the
@@ -43,14 +46,26 @@ Requires macOS 27.2 or later.
 SHA-256: <64 lowercase hexadecimal digits>
 ```
 
-Pages checks the URL, name and GitHub asset digest before rendering a button.
+The renderer checks the URL, name and GitHub asset digest before rendering a button.
 It lists up to five builds in numeric order. Older releases disappear from this
-page but remain on GitHub. For a recall, unpublish the GitHub release and check
-the live page. Deleting an individual asset can require a manual workflow run.
-Each release operation, website push and manual Pages run rebuilds the list.
-Never publish a personal build or a private test file to test the workflow.
+page but remain on GitHub. For a recall, unpublish the release and sync again.
+The public DMG is a GitHub Release asset. The site lists the latest five
+and keeps each historical release intact.
+
+The Mac alpha publisher runs the sync after a release. To resync the live
+site independently, set `STUDIO_HELPER` to the **path** of the local
+Studio credential helper and run this command from the site checkout.
+
+```sh
+python3 -B tools/sync_alpha_downloads.py --studio-helper "$STUDIO_HELPER"
+```
+
+The sync uses a clean checkout and the GitHub CLI. It updates just the
+downloads section on main, requests a Render deploy for the same commit and
+compares the live HTML with the expected page. No secret goes in the site.
+GitHub Pages also rebuilds on release events, independently of Render.
 
 To preview locally, run `python3 -B -m unittest discover -s tools` and
-`python3 -B tools/alpha_downloads.py` from a clean disposable checkout
-with the GitHub CLI signed in, then serve the website folder. The render
-step writes only to the deployment checkout. Commit the empty template.
+`python3 -B tools/alpha_downloads.py` in a disposable checkout with GitHub CLI
+signed in. Then serve the website folder. Never publish a private build or
+a synthetic installer to test the workflow.
