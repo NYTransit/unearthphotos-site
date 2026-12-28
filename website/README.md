@@ -63,7 +63,7 @@ python3 -B tools/sync_alpha_downloads.py --studio-helper "$STUDIO_HELPER"
 The sync uses a clean checkout and the GitHub CLI. It updates just the
 downloads section on main, requests a Render deploy for the same commit and
 compares the live HTML with the expected page. No secret goes in the site.
-GitHub Pages also rebuilds on release events, independently of Render.
+GitHub Pages deploys from the catalog commit on main. After a manual release change, rerun the catalog sync. Release tags cannot deploy Pages.
 
 To preview locally, run `python3 -B -m unittest discover -s tools` and
 `python3 -B tools/alpha_downloads.py` in a disposable checkout with GitHub CLI

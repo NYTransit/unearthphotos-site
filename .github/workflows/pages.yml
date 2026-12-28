@@ -7,8 +7,7 @@ on:
       - "website/**"
       - "tools/*alpha_downloads.py"
       - ".github/workflows/pages.yml"
-  release:
-    types: [published, edited, unpublished, deleted]
+  # The release publisher commits the catalog to main. Tags cannot deploy Pages.
   workflow_dispatch:
 
 permissions:
