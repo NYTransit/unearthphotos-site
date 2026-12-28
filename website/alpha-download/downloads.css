@@ -55,3 +55,8 @@ body.downloads {
   .downloads .build { padding: 1.2rem }
   .downloads footer { align-items: start; flex-direction: column; gap: .4rem }
 }
+
+.downloads .cleanup { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; border: 1px solid var(--line); border-radius: 1.3rem; padding: 1.35rem 1.5rem }
+.downloads .cleanup div { flex: 1 1 25rem; min-width: 0 }
+.downloads .cleanup p { margin-top: .6rem; line-height: 1.55; color: #cbd8df }
+.downloads .cleanup-link { white-space: nowrap; color: var(--gold) }

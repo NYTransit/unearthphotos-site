@@ -15,6 +15,12 @@ def fixture(number, version="0.1.0"):
 
 
 class Downloads(unittest.TestCase):
+    def test_cleanup_survives_catalog_refresh(self):
+        for releases in ([], [fixture(i) for i in range(1, 9)]):
+            page = render(PAGE.read_text(), releases)
+            self.assertEqual(page.count('href="/alpha-download/UnEarth-Cleanup.dmg"'), 1)
+            self.assertGreater(page.index('id="cleanup"'), page.index("<!-- END RELEASES -->"))
+
     def test_order_cap_and_link(self):
         releases = [fixture(n) for n in (100, 11, 9, 101, 7, 10, 8)]
         self.assertEqual([b.number for b in newest(releases)], [9, 10, 11, 100, 101])
@@ -32,7 +38,7 @@ class Downloads(unittest.TestCase):
         populated = render(raw, [fixture(10)])
         self.assertEqual(render(populated, []), render(raw, []))
         self.assertEqual(render(populated, [fixture(10)]), populated)
-        self.assertNotIn(".dmg\"", render(raw, []))
+        self.assertNotIn(".dmg\"", render(raw, []).split("<!-- BEGIN RELEASES -->")[1].split("<!-- END RELEASES -->")[0])
         self.assertIn('class="empty"', render(raw, []))
         self.assertNotIn("Oldest to newest", render(raw, [fixture(12)]))
 

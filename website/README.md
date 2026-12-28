@@ -69,3 +69,7 @@ To preview locally, run `python3 -B -m unittest discover -s tools` and
 `python3 -B tools/alpha_downloads.py` in a disposable checkout with GitHub CLI
 signed in. Then serve the website folder. Never publish a private build or
 a synthetic installer to test the workflow.
+
+### Mac Cleanup
+
+The stable link is /alpha-download/UnEarth-Cleanup.dmg. Replace that file only with the signed, stapled and verified output of the Mac repository's tooling/cleanup/package.sh. Keep the Cleanup section outside the generated releases list. After deployment compare the public file SHA-256 to the local signed file.
