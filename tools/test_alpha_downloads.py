@@ -1,0 +1,60 @@
+import unittest
+from alpha_downloads import PAGE, REPO, newest, render
+
+
+def fixture(number, version="0.1.0"):
+    tag = f"mac-alpha-{version}-{number}"
+    name = f"UnEarth-{version}-{number}.dmg"
+    return {
+        "tag_name": tag, "draft": False, "prerelease": True,
+        "body": "Requires macOS 27.2 or later.\r\n\r\nSHA-256: " + "a"*64,
+        "published_at": "2026-12-28T20:30:00Z",
+        "assets": [dict(name=name, state="uploaded", size=1858494976, digest="sha256:" + "a"*64,
+                        browser_download_url=f"https://github.com/{REPO}/releases/download/{tag}/{name}")],
+    }
+
+
+class Downloads(unittest.TestCase):
+    def test_order_cap_and_link(self):
+        releases = [fixture(n) for n in (100, 11, 9, 101, 7, 10, 8)]
+        self.assertEqual([b.number for b in newest(releases)], [9, 10, 11, 100, 101])
+        page = render(PAGE.read_text(), releases)
+        self.assertEqual(page.count('class="download"'), 5)
+        self.assertLess(page.index("Build 100"), page.index("Build 101"))
+        self.assertEqual(page.count('class="new"'), 1)
+        self.assertIn('Build 101 <span class="new">Latest', page)
+        self.assertIn("macOS 27.2 or later · 1.86 GB", page)
+        self.assertNotIn('class="empty"', page)
+        self.assertNotIn("Build 8", page)
+
+    def test_single_and_empty(self):
+        raw = PAGE.read_text()
+        self.assertNotIn(".dmg\"", render(raw, []))
+        self.assertIn('class="empty"', render(raw, []))
+        self.assertNotIn("Oldest to newest", render(raw, [fixture(12)]))
+
+    def test_no_foreign_draft_malformed_or_unconfirmed_installer(self):
+        for field, value in [("draft", True), ("prerelease", False), ("published_at", None),
+                             ("tag_name", "owner-2026122709"), ("body", "missing digest"),
+                             ("body", '<img src=x onerror="bad()">'), ("assets", [])]:
+            self.assertFalse(newest([{**fixture(10), field: value}]))
+        for field, value in [("name", "Private.dmg"), ("state", "pending"), ("size", 0),
+                             ("size", 2**31), ("digest", "sha256:" + "b"*64),
+                             ("browser_download_url", "https://example.org/malware.dmg")]:
+            obj = fixture(10)
+            obj["assets"][0][field] = value
+            self.assertFalse(newest([obj]))
+
+    def test_changed_version_must_keep_incrementing(self):
+        self.assertRaises(ValueError, newest, [fixture(10), fixture(10, "0.2.0")])
+        self.assertEqual([b.number for b in newest([fixture(11, "0.2.0"),fixture(10)])],[10,11])
+
+    def test_retracted_build_falls_off_list(self):
+        builds = [fixture(n) for n in range(20, 27)]
+        builds[-1]["draft"] = True
+        builds[-2]["assets"] = []
+        self.assertEqual([b.number for b in newest(builds)], [20,21,22,23,24])
+
+
+if __name__ == "__main__":
+    unittest.main()

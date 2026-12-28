@@ -1,0 +1,57 @@
+body.downloads {
+  min-height: 100vh;
+  background: radial-gradient(ellipse 72rem 42rem at 25% 0%, #142b36, transparent 72%), var(--black);
+  color: #bed0d9;
+  -webkit-font-smoothing: antialiased;
+}
+.downloads :is(header, main, footer) { width: min(55rem, calc(100% - 3rem)); margin-inline: auto }
+.downloads :is(h1,h2,p,ol) { margin: 0 }
+.downloads a { text-underline-offset: .24em }
+.downloads a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
+.downloads a:hover { text-decoration: underline }
+.downloads .mast, .downloads footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .95rem }
+.downloads .mast { padding-block: 1.35rem; border-bottom: 1px solid var(--line) }
+.downloads .mast img { width: min(40vw, 12rem); height: auto }
+.downloads .tester, .downloads footer a { color: #e0eaee; text-decoration: none }
+.downloads .tester span { margin-left: .2em; color: var(--gold) }
+.downloads .intro { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); margin-block: clamp(2.4rem, 7vw, 4.75rem) 2.2rem }
+.downloads .intro img { width: clamp(4.6rem, 12vw, 7rem); height: auto }
+.downloads .eyebrow, .downloads .new { font-size: .8rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 700; color: var(--gold) }
+.downloads h1 { font: 500 clamp(2.2rem, 6.4vw, 4rem)/1.13 var(--display); color: #f4f8fa; letter-spacing: -.047em; margin-block: .2rem .5rem }
+.downloads h2 { font: 600 1.32rem/1.3 var(--sans); color: #f5f8fb }
+.downloads .empty, .downloads .builds { border: 1px solid #344958; border-radius: 1.3rem; background: linear-gradient(117deg, #12212b, #0c141b); overflow: hidden }
+.downloads .empty { padding: clamp(1.3rem, 4vw, 2rem) }
+.downloads .empty p, .downloads aside p { margin-top: .5rem; max-width: 43rem }
+.downloads .order { margin-bottom: .85rem }
+.downloads .order a { color: var(--gold); text-underline-offset: .23em }
+.downloads #latest { scroll-margin-top: 1rem }
+.downloads .builds { padding: 0; list-style: none }
+.downloads .build { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1rem; padding: 1.35rem 1.5rem }
+.downloads .build + .build { border-top: 1px solid var(--line) }
+.downloads .build:last-child { background: linear-gradient(105deg, #15312f, #0e2226) }
+.downloads .build h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; font-variant-numeric: tabular-nums; font-size: 1.17rem }
+.downloads .new { font-size: .72rem; letter-spacing: .09em }
+.downloads .build p { font-size: .95rem; margin-top: .35rem }
+.downloads .download { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3rem; background: #223644; border: 1px solid #405361; color: #f6fafc; text-decoration: none; border-radius: .9rem; padding: .68rem 1.2rem; font-weight: 650 }
+.downloads .build:last-child .download { background: var(--gold); color: #101a21; border-color: transparent }
+.downloads .download:hover { filter: brightness(1.12); text-decoration: none }
+.downloads .install { margin-block: 2.8rem 1.6rem }
+.downloads .install ol { margin-top: 1.1rem; padding-left: 1.45rem }
+.downloads .install li { padding-left: .4rem; margin-block: .9rem }
+.downloads .install li::marker { color: var(--gold); font-weight: 600 }
+.downloads strong { font-weight: 600; color: #edf3f5 }
+.downloads .ext { white-space: nowrap }
+.downloads aside { border-left: 2px solid #51776f; padding-left: 1.05rem; font-size: .97rem }
+.downloads aside h2 { font-size: 1rem }
+.downloads footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-block: 1.4rem 2.4rem; color: #98abb5 }
+@media (max-width: 40rem) {
+  .downloads :is(header, main, footer) { width: calc(100% - 2.2rem) }
+  .downloads .mast { font-size: .84rem; gap: .4rem }
+  .downloads h1 { font-size: clamp(1.4rem, 6.55vw, 2.3rem) }
+  .downloads .eyebrow { font-size: .7rem }
+  .downloads .intro { font-size: .88rem; gap: .74rem; margin-block: 2rem 1.6rem }
+  .downloads .intro img { width: 16vw }
+  .downloads .download { width: 100% }
+  .downloads .build { padding: 1.2rem }
+  .downloads footer { align-items: start; flex-direction: column; gap: .4rem }
+}
