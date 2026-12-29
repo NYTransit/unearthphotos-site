@@ -19,6 +19,8 @@ class Downloads(unittest.TestCase):
         for releases in ([], [fixture(i) for i in range(1, 9)]):
             page = render(PAGE.read_text(), releases)
             self.assertEqual(page.count('href="/alpha-download/UnEarth-Cleanup.dmg"'), 1)
+            self.assertIn('download="Reset-UnEarth.dmg">Download Reset UnEarth', page)
+            self.assertIn('src="/alpha-download/reset.png"', page)
             self.assertGreater(page.index('id="cleanup"'), page.index("<!-- END RELEASES -->"))
 
     def test_order_cap_and_link(self):
