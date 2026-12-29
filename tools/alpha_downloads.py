@@ -1,4 +1,4 @@
-"""Render only the five newest published Mac alpha installers from this site's Releases."""
+"""Render only the newest published Mac alpha installer from this site's Releases."""
 from dataclasses import dataclass
 from datetime import datetime
 import json
@@ -59,7 +59,7 @@ def newest(releases):
         if build.number in by_number and by_number[build.number] != build:
             raise ValueError("Two releases claim the same Mac alpha build number")
         by_number[build.number] = build
-    return [by_number[n] for n in sorted(by_number)[-5:]]
+    return [by_number[max(by_number)]] if by_number else []
 
 
 def render(template, releases):
@@ -76,8 +76,6 @@ def render(template, releases):
       </div>
       ''' + END + bottom
     parts = [top + START]
-    if len(builds) > 1:
-        parts.append('      <p class="order">Oldest to newest · <a href="#latest">Jump to the latest build ↓</a></p>')
     parts.append('      <ol class="builds" aria-label="Mac alpha builds">')
     for build in builds:
         latest = ' <span class="new">Latest</span>' if build == builds[-1] else ''

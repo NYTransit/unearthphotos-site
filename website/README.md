@@ -47,10 +47,7 @@ SHA-256: <64 lowercase hexadecimal digits>
 ```
 
 The renderer checks the URL, name and GitHub asset digest before rendering a button.
-It lists up to five builds in numeric order. Older releases disappear from this
-page but remain on GitHub. For a recall, unpublish the release and sync again.
-The public DMG is a GitHub Release asset. The site lists the latest five
-and keeps each historical release intact.
+Only the highest verified Mac alpha build number appears. Older releases stay on GitHub. For a recall, unpublish the release and sync again.
 
 The Mac alpha publisher runs the sync after a release. To resync the live
 site independently, set `STUDIO_HELPER` to the **path** of the local

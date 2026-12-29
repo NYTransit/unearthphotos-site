@@ -25,10 +25,10 @@ class Downloads(unittest.TestCase):
 
     def test_order_cap_and_link(self):
         releases = [fixture(n) for n in (100, 11, 9, 101, 7, 10, 8)]
-        self.assertEqual([b.number for b in newest(releases)], [9, 10, 11, 100, 101])
+        self.assertEqual([b.number for b in newest(releases)], [101])
         page = render(PAGE.read_text(), releases)
-        self.assertEqual(page.count('class="download"'), 5)
-        self.assertLess(page.index("Build 100"), page.index("Build 101"))
+        self.assertEqual(page.count('class="download"'), 1)
+        self.assertNotIn("Build 100", page)
         self.assertEqual(page.count('class="new"'), 1)
         self.assertIn('Build 101 <span class="new">Latest', page)
         self.assertIn("macOS 27.2 or later · 1.86 GB", page)
@@ -58,13 +58,13 @@ class Downloads(unittest.TestCase):
 
     def test_changed_version_must_keep_incrementing(self):
         self.assertRaises(ValueError, newest, [fixture(10), fixture(10, "0.2.0")])
-        self.assertEqual([b.number for b in newest([fixture(11, "0.2.0"),fixture(10)])],[10,11])
+        self.assertEqual([b.number for b in newest([fixture(11, "0.2.0"),fixture(10)])],[11])
 
     def test_retracted_build_falls_off_list(self):
         builds = [fixture(n) for n in range(20, 27)]
         builds[-1]["draft"] = True
         builds[-2]["assets"] = []
-        self.assertEqual([b.number for b in newest(builds)], [20,21,22,23,24])
+        self.assertEqual([b.number for b in newest(builds)], [24])
 
 
 if __name__ == "__main__":
