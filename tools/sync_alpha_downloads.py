@@ -68,7 +68,7 @@ def sync(helper, expected=None):
         original = page.read_text(encoding="utf-8")
         releases = published()
         builds = newest(releases)
-        if expected and (not builds or builds[-1].number != expected):
+        if expected and (not builds or builds[-1].label != str(expected)):
             raise RuntimeError("Latest release has not passed the website checks yet")
         html = render(original, releases)
         if html != original:
@@ -85,7 +85,7 @@ def sync(helper, expected=None):
         time.sleep(delay)
         with urlopen(SITE + "/alpha-download/", timeout=20) as response:
             if response.read() == html.encode("utf-8"):
-                print("Verified", response.url, [b.number for b in builds])
+                print("Verified", response.url, [b.label for b in builds])
                 return
     raise RuntimeError("Public page does not yet match the generated catalog")
 
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--studio-helper", type=Path)
     mode.add_argument("--render-commit", help=argparse.SUPPRESS)
-    cli.add_argument("--expect-build", type=int)
+    cli.add_argument("--expect-build")
     args = cli.parse_args()
     if args.render_commit:
         trigger_render(args.render_commit)

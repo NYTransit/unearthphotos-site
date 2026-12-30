@@ -60,6 +60,27 @@ class Downloads(unittest.TestCase):
         self.assertRaises(ValueError, newest, [fixture(10), fixture(10, "0.2.0")])
         self.assertEqual([b.number for b in newest([fixture(11, "0.2.0"),fixture(10)])],[11])
 
+    def test_patch_order_and_stable_reset(self):
+        releases = [fixture(4), fixture("4.1")]
+        html = render(PAGE.read_text(), releases)
+        self.assertIn('Build 4.1 <span class="new">Latest', html)
+        self.assertIn('/mac-alpha-0.1.0-4.1/UnEarth-0.1.0-4.1.dmg"', html)
+        self.assertEqual(html.count('class="build"'), 1)
+        self.assertEqual(html.count('href="/alpha-download/UnEarth-Cleanup.dmg"'), 1)
+        self.assertIn("Skip Reset UnEarth", html)
+        self.assertNotIn('UnEarth-0.1.0-4.dmg', html)
+        releases.extend([fixture("4.10"), fixture("4.9")])
+        self.assertEqual(newest(releases)[0].label, "4.10")
+        self.assertEqual(newest([fixture(5)] + releases)[0].label, "5")
+        self.assertRaises(ValueError, newest, [fixture("4.1"), fixture("4.1", "0.1.1")])
+
+    def test_malformed_or_incomplete_patch_is_never_listed(self):
+        for value in ["4.", "4.0", "4.01", "04.1", "4.1.2", "4.100", "4x1"]:
+            self.assertFalse(newest([fixture(value)]))
+        entry = fixture("4.1")
+        entry["assets"][0]["name"] = "UnEarth-0.1.0-4.dmg"
+        self.assertEqual(newest([fixture(4), entry])[0].label, "4")
+
     def test_retracted_build_falls_off_list(self):
         builds = [fixture(n) for n in range(20, 27)]
         builds[-1]["draft"] = True

@@ -8,7 +8,7 @@ import subprocess
 
 REPO = "NYTransit/unearthphotos-site"
 PAGE = Path(__file__).resolve().parents[1] / "website" / "alpha-download" / "index.html"
-TAG = re.compile(r"mac-alpha-([0-9]+\.[0-9]+\.[0-9]+)-([1-9][0-9]{0,9})")
+TAG = re.compile(r"mac-alpha-([0-9]+\.[0-9]+\.[0-9]+)-([1-9][0-9]{0,9}(?:\.[1-9][0-9]?)?)")
 START = "<!-- BEGIN RELEASES -->"
 END = "<!-- END RELEASES -->"
 
@@ -21,6 +21,11 @@ class Build:
     minimum: str
     size: int
     url: str
+    patch: int = 0
+
+    @property
+    def label(self):
+        return f"{self.number}.{self.patch}" if self.patch else str(self.number)
 
 
 def approved_build(release):
@@ -47,7 +52,8 @@ def approved_build(release):
         published = datetime.strptime(release["published_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%b %-d, %Y")
     except (KeyError, TypeError, ValueError):
         return None
-    return Build(int(number), version, published, minimum[1], size, url)
+    major, _, patch = number.partition(".")
+    return Build(int(major), version, published, minimum[1], size, url, int(patch or "0"))
 
 
 def newest(releases):
@@ -56,9 +62,10 @@ def newest(releases):
         build = approved_build(release)
         if build is None:
             continue
-        if build.number in by_number and by_number[build.number] != build:
+        key = (build.number, build.patch)
+        if key in by_number and by_number[key] != build:
             raise ValueError("Two releases claim the same Mac alpha build number")
-        by_number[build.number] = build
+        by_number[key] = build
     return [by_number[max(by_number)]] if by_number else []
 
 
@@ -82,10 +89,10 @@ def render(template, releases):
         anchor = ' id="latest"' if latest else ''
         parts.append(f'''        <li class="build"{anchor}>
           <div>
-            <h2>Version {build.version} · Build {build.number}{latest}</h2>
+            <h2>Version {build.version} · Build {build.label}{latest}</h2>
             <p>{build.published} · macOS {build.minimum} or later · {build.size / 1e9:.2f} GB</p>
           </div>
-          <a class="download" href="{build.url}" aria-label="Download DMG for build {build.number}">
+          <a class="download" href="{build.url}" aria-label="Download DMG for build {build.label}">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
             Download DMG
           </a>
@@ -104,7 +111,7 @@ def main():
     releases = published()
     output = render(PAGE.read_text(encoding="utf-8"), releases)
     PAGE.write_text(output, encoding="utf-8")
-    print("Mac alpha builds listed:", [b.number for b in newest(releases)])
+    print("Mac alpha builds listed:", [b.label for b in newest(releases)])
 
 
 if __name__ == "__main__":
