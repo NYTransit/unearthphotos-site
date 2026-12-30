@@ -2,223 +2,222 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="How UnEarth selected, tested and packaged private local AI models for a lifetime of photos.">
-  <meta name="theme-color" content="#050709">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How UnEarth finds a memory · Model Build · UnEarth Photos</title>
+  <meta name="description" content="See how UnEarth uses local models for people, search and descriptions, why we chose them, and what stays on your Mac in the Build 4 alpha.">
+  <meta name="theme-color" content="#080f17">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="UnEarth Photos">
   <meta property="og:url" content="https://unearthphotos.app/model-build/">
-  <meta property="og:title" content="Model Build — UnEarth Photos">
-  <meta property="og:description" content="Eleven licensed candidates, four model jobs, and one private local intelligence stack built for a lifetime of photos.">
+  <meta property="og:title" content="The models behind a memory · UnEarth Photos">
+  <meta property="og:description" content="Follow a photo through the Mac alpha and explore the experiments behind People, Search and saved moments.">
   <meta property="og:image" content="https://unearthphotos.app/model-build/assets/model-journey-hero.jpg">
+  <meta property="og:image:alt" content="A stream of photos passes through three layers of light into a Mac.">
   <link rel="canonical" href="https://unearthphotos.app/model-build/">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <title>Model Build — UnEarth Photos</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="faces.css?v=color-accents">
-  <style>
-    .brand{display:block;width:190px;color:inherit;text-decoration:none}
-    .brand img{display:block;width:100%;height:auto}
-    footer>a{display:block;width:155px}
-    footer>a img{display:block;width:100%;height:auto}
-    @media(max-width:560px){.brand{width:150px}}
-  </style>
+  <link rel="stylesheet" href="styles.css?v=mac4">
+  <link rel="stylesheet" href="faces.css?v=mac4">
   <script data-goatcounter="https://nytransit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-  <header class="nav">
-    <a class="brand" href="../" aria-label="UnEarth Photos home"><img src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos"></a>
-    <nav aria-label="Page sections">
-      <a href="#landscape">Models</a><a href="#bakeoffs">Bake-offs</a><a href="#aha">First Aha</a><a href="#stack">Final stack</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="UnEarth Photos home"><img width="1116" height="362" src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos"></a>
+    <nav aria-label="Model build">
+      <a href="#landscape">The models</a>
+      <a href="#bakeoffs">The trials</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#research">What’s next</a>
     </nav>
   </header>
-
-  <main id="top">
-    <section class="hero">
-      <img src="assets/model-journey-hero.jpg" alt="Photo memories flowing through local AI layers into an organized searchable library">
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">MODEL BUILD · LOCAL BY DESIGN</p>
-        <h1>We didn’t choose<br><em>one</em> AI model.</h1>
-        <p>We built a private, measured stack—matching each job to the right model, local dataset or deterministic tool.</p>
-        <a class="jump" href="#landscape">Explore the decisions</a>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy wrap">
+        <p class="eyebrow">Inside UnEarth <span aria-hidden="true">/</span> Mac alpha · Build 4</p>
+        <h1 id="title">The models behind <em>a memory.</em></h1>
+        <p>You might remember a face, a skyline or the color of the sky.
+          UnEarth uses those clues to help you find the day on your Mac.</p>
       </div>
-      <div class="hero-stat"><strong>52,705</strong><span>photos indexed locally</span></div>
+      <div class="panorama">
+        <img fetchpriority="high" src="assets/model-journey-hero.jpg" width="2172" height="724" alt="Photos of a birthday, a dog and a sunset flow through layers of light into a Mac.">
+      </div>
+      <a class="jump" href="#landscape">Follow a photo <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="intro band">
-      <p class="kicker">THE CORE IDEA</p>
-      <h2>The <em>right model</em> for the <em>right job.</em></h2>
-      <div class="three-jobs">
-        <article><span class="job-icon search-icon"></span><b>Find</b><p>Turn every image into a compact searchable fingerprint.</p></article>
-        <article><span class="job-icon describe-icon"></span><b>Describe</b><p>Capture visible detail for deeper retrieval and stories.</p></article>
-        <article><span class="job-icon people-icon"></span><b>Recognize</b><p>Suggest recurring people locally, with confirmation and correction.</p></article>
-        <article><span class="job-icon place-icon"></span><b>Locate</b><p>Combine GPS with an offline, versioned geographic index.</p></article>
-        <article><span class="job-icon time-icon"></span><b>Connect</b><p>Use time, place and visual evidence to surface moments—not invent facts.</p></article>
-        <article><span class="job-icon build-icon"></span><b>Build</b><p>Use larger development models without shipping them to users.</p></article>
-      </div>
-    </section>
-
-    <section id="landscape" class="landscape band dark">
-      <div class="section-head"><div><p class="kicker">THE INTELLIGENCE LANDSCAPE</p><h2>11 candidates.<br>Four model jobs.</h2></div><p>Only licensed, available models entered the landscape. Search, description, people and development each demanded different intelligence; place and time add a separate evidence layer.</p></div>
-      <div class="decision-legend" aria-label="Decision status from left to right"><span class="legend-selected">SELECTED</span><i></i><span class="legend-contender">CONTENDERS</span><i></i><span class="legend-eliminated">ELIMINATED</span></div>
-      <div class="model-grid">
-        <div class="model-lane"><div class="lane-label cyan">SEARCH ENCODERS</div><div class="lane-cards two-up">
-          <article class="model-card selected"><span>SELECTED</span><h3>LAION CLIP B/32</h3><p>Fast, compact, already native.</p><div class="meter"><i style="--w:92%"></i></div><small>243–245 images/sec*</small></article>
-          <article class="model-card contender"><span>CONTENDER</span><h3>Google SigLIP2</h3><p>Stronger deep ranking; heavier runtime.</p><div class="meter"><i style="--w:28%"></i></div><small>70 images/sec*</small></article>
-        </div></div>
-
-        <div class="model-lane"><div class="lane-label amber">PHOTO DESCRIBERS</div><div class="lane-cards five-up">
-          <article class="model-card winner"><span>FINAL SELECTION</span><h3>InternVL3 1B</h3><p>Best balance for a packaged local engine.</p></article>
-          <article class="model-card contender"><span>REFERENCE CONTENDER</span><h3>Qwen3-VL 2B</h3><p>Detailed baseline; too slow for every photo.</p></article>
-          <article class="model-card eliminated"><span>ELIMINATED</span><h3>SmolVLM2 500M</h3><p>2× faster, but the detail loss was too high.</p></article>
-          <article class="model-card eliminated"><span>ELIMINATED</span><h3>Florence-2 Large</h3><p>Strong candidate; packaging complexity.</p></article>
-          <article class="model-card eliminated"><span>ELIMINATED</span><h3>LFM2-VL 450M</h3><p>More verbose, less grounded, and unexpectedly heavy for a 450M model.</p></article>
-        </div></div>
-
-        <div class="model-lane"><div class="lane-label mint">PEOPLE INTELLIGENCE</div><div class="lane-cards four-up">
-          <article class="model-card face-selected"><span>WINNER · TESTED</span><h3>OpenCV SFace</h3><p>Best measured recovery at the matched false-accept budget.</p></article>
-          <article class="model-card contender"><span>SHORTLISTED</span><h3>Intel FP16</h3><p>Compact re-identification candidate with Apache 2.0 terms.</p></article>
-          <article class="model-card contender"><span>SHORTLISTED</span><h3>SeetaFace6 full</h3><p>Larger independent encoder for cross-age evaluation.</p></article>
-          <article class="model-card eliminated"><span>ELIMINATED · TESTED</span><h3>dlib ResNet v1</h3><p>Commercially usable; weaker in the paired local test.</p></article>
-        </div></div>
-
-        <div class="model-lane context-lane"><div class="lane-label green">PLACE + TIME CONTEXT</div><div class="lane-cards four-up">
-          <article class="model-card geo-selected"><span>LOCAL FOUNDATION</span><h3>PhotoKit GPS + time</h3><p>Validated source evidence, never a guessed location.</p></article>
-          <article class="model-card geo-selected"><span>OFFLINE LOOKUP</span><h3>GeoNames + geometry</h3><p>237,395 places; R-Tree and distance, no network.</p></article>
-          <article class="model-card contender"><span>SELECTIVE POI LAYER</span><h3>Local venue data</h3><p>Versioned and licensed; proximity stays a suggestion.</p></article>
-          <article class="model-card bounded"><span>BOUNDED CONTEXT</span><h3>Public web / Apple Maps</h3><p>Optional presentation context—never a bulk private-data backend.</p></article>
-        </div></div>
-
-        <div class="model-lane dev-lane"><div class="lane-label coral">DEVELOPMENT WORKERS</div><div class="lane-cards two-up">
-          <article class="model-card dev"><span>DEV ONLY</span><h3>Qwen3.5 9B / 27B</h3><p>Evaluation and synthesis—not bundled.</p></article>
-          <article class="model-card dev"><span>DEV ONLY</span><h3>Qwen3-Coder 30B</h3><p>Engineering assistance—not bundled.</p></article>
-        </div></div>
-      </div>
-      <p class="footnote">*Generated-image benchmark; native full-library throughput includes photo access, decoding and persistence. Selection set: 2 search + 5 description + 4 face. Nine models received local comparative runs; Intel and SeetaFace were licensed, available shortlist candidates reviewed by checkpoint, footprint and terms, but not yet benchmarked against SFace.</p>
-    </section>
-
-    <section id="bakeoffs" class="bakeoffs band">
-      <p class="kicker">THE KEY BAKE-OFFS</p><h2>Measured in rounds.<br>Eliminated with evidence.</h2>
-      <div class="rounds">
-        <article class="round"><div class="round-no">01</div><div><small>SEARCH · 240 IMAGES / 24 QUERIES</small><h3>CLIP vs SigLIP2</h3><p>Both nailed the easy results. CLIP was <strong>3.5× faster</strong> and about <strong>60% smaller</strong>, with a native Mac path already proven.</p><div class="verdict">CLIP → operational baseline</div></div></article>
-        <article class="round"><div class="round-no">02</div><div><small>CAPTIONS · 2,500 PAIRED PHOTOS</small><h3>Qwen vs Smol</h3><p>Smol nearly doubled speed. Stronger local judges still preferred Qwen in <strong>98.74%</strong> of non-split decisions.</p><div class="verdict">Smol → speed win, quality loss</div></div></article>
-        <article class="round"><div class="round-no">03</div><div><small>PACKAGING · MULTI-STAGE SHORTLIST</small><h3>Florence vs InternVL vs LFM</h3><p>Fixed cohorts, pinned versions, restart tests, memory guards and license review. InternVL advanced to a self-contained sandbox proof.</p><div class="verdict">InternVL → packaged engine</div></div></article>
-        <article class="round face-round"><div class="round-no">04</div><div><small>PEOPLE · MATCHED FALSE-ACCEPT BUDGET</small><h3>SFace vs dlib</h3><p>SFace recovered <strong>37/99 same-person pairs</strong> versus dlib’s <strong>20/99</strong>, with each accepting 2/279 different-person comparisons at the measured operating point.</p><div class="verdict">SFace → development baseline</div></div></article>
-        <article class="round geo-round"><div class="round-no">05</div><div><small>PLACE · MODEL VS DETERMINISTIC EVIDENCE</small><h3>Offline index vs bulk map enrichment</h3><p>A model did not win this round. A versioned local index resolved <strong>1,164 of 1,165</strong> approximate GPS clusters and kept provider, distance and precision attached to every result.</p><div class="verdict">Local geography → durable place layer</div></div></article>
-      </div>
-    </section>
-
-    <section class="gates band ink">
-      <div class="section-head"><div><p class="kicker">THE ELIMINATION GATES</p><h2>A model had to pass<br>the whole course.</h2></div><p>A dazzling demo was never enough. One failure at a hard gate stopped expansion.</p></div>
-      <div class="gate-flow" aria-label="Model elimination criteria workflow">
-        <div><b>01</b><span>Useful quality</span><small>Better retrieval, detail or context</small></div>
-        <i></i><div><b>02</b><span>Speed & memory</span><small>Real Mac limits, sustained workloads</small></div>
-        <i></i><div><b>03</b><span>Privacy</span><small>Local inference; face vectors never enter cloud diagnostics</small></div>
-        <i></i><div><b>04</b><span>License</span><small>Exact checkpoint can ship commercially</small></div>
-        <i></i><div><b>05</b><span>Packaging</span><small>Signed, sandboxed, restartable</small></div>
-      </div>
-    </section>
-
-    <section id="workflow" class="progressive band">
-      <div class="section-head"><div><p class="kicker">THE DEVELOPMENT PIPELINE</p><h2>From the first batch<br>to richer suggestions.</h2></div><p>The first batch builds CLIP search and describes a subset with InternVL. As coverage grows, the pipeline groups related photos and adds detail to selected examples.</p></div>
-      <div class="pipeline">
-        <div class="pipe-step"><strong>1</strong><span>Inventory</span><small>What exists?</small></div>
-        <div class="pipe-line"><i></i></div>
-        <div class="pipe-step geo-step"><strong>2</strong><span>Place + time</span><small>Where? When? Repeated?</small></div>
-        <div class="pipe-line"><i></i></div>
-        <div class="pipe-step active"><strong>3</strong><span>First batch</span><small>CLIP search + selected captions</small></div>
-        <div class="pipe-line"><i></i></div>
-        <div class="pipe-step"><strong>4</strong><span>Broader search</span><small>Index more photos with CLIP</small></div>
-        <div class="pipe-line"><i></i></div>
-        <div class="pipe-step"><strong>5</strong><span>Group photos</span><small>Find visits and moments</small></div>
-        <div class="pipe-line"><i></i></div>
-        <div class="pipe-step gold"><strong>6</strong><span>Enrich groups</span><small>Describe selected photos with InternVL</small></div>
-      </div>
-      <div class="speed-card"><div><strong>37 min</strong><span>to process a measured 5,000-photo progressive cohort</span></div><div><strong>300</strong><span>searchable photos in the successful first-run rehearsal</span></div></div>
-      <div class="context-proof">
-        <div class="map-visual" aria-label="Offline location intelligence workflow"><span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span><i></i></div>
-        <div><p class="kicker">PLACE IS EVIDENCE, NOT A LABEL</p><h3>50,143 GPS-tagged photos. 1,164 clusters resolved locally.</h3><p>Coordinates and capture time create an immediate scaffold: cities, regions, coastlines, recurring visits and unusually active days. Visual matches stay independent, so “beach in Hawaii” needs both beach evidence and Hawaii evidence.</p><small>Private aggregate validation across 53,634 visible assets. Missing GPS remains unknown—not “away.” Venue proximity is a suggestion, never proof.</small></div>
-      </div>
-      <div class="people-proof">
-        <div class="people-visual"><div class="synthetic-photo"><span class="face-box face-one"></span><span class="face-box face-two"></span></div><p><b>Photo</b><i></i><b>Vision</b><i></i><b>SFace</b><i></i><b>D1</b><i></i><b>You</b></p></div>
-        <div><p class="kicker">LOCAL PEOPLE MATCHING · DEVELOPMENT EVIDENCE</p><h3>Five correct. Thirteen abstained. Zero wrong.</h3><p>In a chronological two-reference check, the matcher declined uncertain cases instead of forcing an identity. Face boxes, vectors and names stay local; every association can be corrected or removed.</p><small>One-library diagnostic, not a production-accuracy claim. Co-appearance never becomes a guessed relationship.</small></div>
-      </div>
-    </section>
-
-    <section id="aha" class="aha band ink">
-      <div class="section-head"><div><p class="kicker">TIME TO FIRST AHA</p><h2>Useful before<br>the library is finished.</h2></div><p>The workflow was redesigned around progressive value. “First Aha” is measured as a user outcome—not inferred from encoder speed.</p></div>
-      <div class="aha-track">
-        <article><b>01</b><span>FIRST USABILITY</span><h3>See the shape</h3><p>Inventory, dates and local place context appear first.</p></article>
-        <i></i>
-        <article><b>02</b><span>FIRST SEARCH</span><h3>Find something real</h3><p>The first 100–300 diverse photos become searchable while indexing continues.</p></article>
-        <i></i>
-        <article><b>03</b><span>FIRST AHA</span><h3>Surface a surprise</h3><p>A credible discovery: a recurring place, forgotten visit or meaningful visual connection.</p></article>
-        <i></i>
-        <article><b>04</b><span>GROWING VALUE</span><h3>Enrich selectively</h3><p>People, context and rich descriptions deepen the moments that matter.</p></article>
-      </div>
-      <div class="measurement-note"><b>Measured now</b><span>300 searchable photos, usable during indexing, reopened successfully.</span><b>Measure next</b><span>Elapsed time to inventory/place, first useful result, first credible discovery and 1K/5K/10K coverage.</span></div>
-    </section>
-
-    <section class="suggestions band">
-      <div class="section-head"><div><p class="kicker">WHAT THE STACK CAN SUGGEST NEXT</p><h2>More evidence.<br>Better prompts.</h2></div><p>Suggestions get stronger by combining independent signals—never by turning a guess into a fact.</p></div>
-      <div class="suggestion-flow">
-        <article><span>VISUAL</span><b>What is visible?</b><p>Scenes, objects, text and similarity.</p></article><i>+</i>
-        <article><span>PLACE + TIME</span><b>What recurs?</b><p>Visits, rare destinations, active days and traditions.</p></article><i>+</i>
-        <article><span>PEOPLE</span><b>Who may appear?</b><p>Confirmed identities and cautious unknowns.</p></article><i>→</i>
-        <article class="suggestion-result"><span>EDITABLE OUTPUT</span><b>“A trip worth revisiting?”</b><p>Explainable collection, story or rediscovery suggestions.</p></article>
-      </div>
-      <div class="future-cards">
-        <article><b>Rare + recurring places</b><p>Balance uncommon destinations with places revisited across years.</p></article>
-        <article><b>Event support</b><p>Use independent neighboring frames without letting one large group overwhelm the result.</p></article>
-        <article><b>Conversational intent</b><p>Distinguish “vacation times” from photographed clocks and signs.</p></article>
-        <article><b>Human correction loop</b><p>Confirm, edit or reject; retain provenance and never silently retrain.</p></article>
-      </div>
-    </section>
-
-    <section id="stack" class="final-stack band dark">
-      <p class="kicker">THE FINAL DEVELOPMENT STACK</p><h2>Fast first. Rich later.<br>Private throughout.</h2>
-      <div class="stack-visual system-map" aria-label="Final local intelligence architecture">
-        <div class="stack-cap">
-          <small>WHAT YOU EXPERIENCE</small>
-          <b>Search <i>·</i> Discover <i>·</i> Stories <i>·</i> Organize</b>
+    <section class="paper chapter" id="landscape" aria-labelledby="photo-title">
+      <div class="wrap">
+        <p class="eyebrow">Inside Build 4</p>
+        <h2 id="photo-title">One sunset. <em>Four clues.</em></h2>
+        <div class="example">
+          <figure>
+            <div class="scene">
+              <img loading="lazy" src="../assets/photo-city.png" width="600" height="600" alt="Two people seen from behind on a hillside, looking out over a city at sunset.">
+              <div class="overlay" aria-hidden="true">
+                <span class="clue people">Other photos from that day</span>
+                <span class="clue search">“Sunset over a city”</span>
+                <span class="clue detail">Two people on a hillside</span>
+                <span class="clue location">An evening near the overlook</span>
+              </div>
+            </div>
+            <figcaption>Illustrative example. Choose a clue to see how it works.</figcaption>
+          </figure>
+          <div class="clues">
+            <p class="intro">You can’t see their faces in this photo. How could starting in People still get you here?</p>
+            <details name="clues" id="people" open>
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2 20c0-4 3-6.2 7-6.2s7 2.2 7 6.2M15 5c4 0 4 6 0 6m2 3c3 .8 4.5 2.5 4.5 5"/></svg>
+                <span>People<small>Apple Vision · dlib</small></span>
+              </summary>
+              <p>Open a familiar portrait from an earlier photo, then explore the rest of that day. A clear face in one shot can lead you to another where everyone is looking away.</p>
+              <p>Apple Vision locates faces. UnEarth uses dlib to compare them and suggest groups. You decide who belongs in each group and whether to add a name.</p>
+            </details>
+            <details name="clues" id="search">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <span>Visual search<small>LAION CLIP ViT-B/32 · Core ML</small></span>
+              </summary>
+              <p>Try “sunset over a city.” CLIP turns your words and the image into numbers that can be compared. The orange sky and skyline can bring this photo into the results even if you never tagged it.</p>
+            </details>
+            <details name="clues" id="description">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M7.5 8h9m-9 4h9m-9 4H13"/></svg>
+                <span>Descriptions<small>InternVL3 1B Instruct</small></span>
+              </summary>
+              <p>“Two people sitting on a hillside” is the kind of detail a local model can add to selected photos. It takes longer than visual search and can make mistakes. The photo alone can’t tell us how these people know each other.</p>
+            </details>
+            <details name="clues" id="place">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+                <span>Place and time<small>PhotoKit · Offline GeoNames index</small></span>
+              </summary>
+              <p>Capture times connect the afternoon portraits to the sunset. If the camera recorded a location, UnEarth can look up nearby places on your Mac. Proximity alone can’t tell us which overlook you visited.</p>
+            </details>
+          </div>
         </div>
-        <div class="stack-connector" aria-hidden="true"></div>
-        <div class="stack-modules">
-          <article class="stack-module retrieval-module"><small>FAST RETRIEVAL</small><b>LAION CLIP B/32</b><span>Every eligible photo · immediate search</span></article>
-          <article class="stack-module detail-module"><small>RICH DETAIL</small><b>InternVL3 1B</b><span>Selected photos · background enrichment</span></article>
-          <article class="stack-module people-module"><small>PEOPLE</small><b>Apple Vision + SFace</b><span>D1 clustering · suggest · confirm · correct</span></article>
-          <article class="stack-module place-module"><small>PLACE + TIME</small><b>GPS → GeoNames + R-tree</b><span>237,395 offline places · visits · recurrence</span></article>
+        <div class="moment" id="aha">
+          <span class="spark" aria-hidden="true">✧</span>
+          <div><h3>Keep the part you remember.</h3>
+          <p>Open a day, choose the photos that belong together and give the moment a name. You can reopen it from Saved, change the title or follow another day with the same person.</p></div>
         </div>
-        <div class="stack-connector" aria-hidden="true"></div>
-        <div class="tool-rail">
-          <p>THE LOCAL ENGINE</p>
-          <div><b>PhotoKit</b><span>bounded previews</span></div>
-          <div><b>Core ML</b><span>native inference</span></div>
-          <div><b>SQLite + vectors</b><span>private index</span></div>
-          <div><b>Job checkpoints</b><span>pause · resume · retry</span></div>
-        </div>
-        <div class="stack-base">
-          <small>READ-ONLY FOUNDATION</small>
-          <b>Apple Photos + local metadata</b>
-          <span>Hidden and Recently Deleted always excluded</span>
-        </div>
-        <div class="next-evidence"><b>NEXT LOCAL EVIDENCE</b><span>Licensed POI catalog</span><i></i><span>OCR</span><i></i><span>bounded video frames</span></div>
       </div>
-      <div class="proof-strip">
-        <div><b>52,705</b><span>photos indexed</span></div><div><b>93.5%</b><span>visible assets with GPS evidence†</span></div><div><b>1,164/1,165</b><span>GPS clusters resolved locally</span></div><div><b>0 network</b><span>permission in sandbox runtime test</span></div>
-      </div>
-      <p class="stack-note">†50,143 of 53,634 visible assets in the private geographic validation; the 52,705 figure is a separate progressive-index cohort.</p>
     </section>
 
-    <section class="close band">
-      <p class="kicker">THE OUTCOME</p>
-      <h2>Not a model demo.<br>A private intelligence system.</h2>
-      <p>Every choice can be measured, replaced and improved—without compromising the memories it exists to protect.</p>
-      <a class="jump dark-button" href="#top">Return to top</a>
+    <section class="chapter night" id="bakeoffs" aria-labelledby="trials-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">The model trials</p><h2 id="trials-title">Why these <em>models?</em></h2></div>
+          <p>We considered 11 models. Some were faster, others picked up more detail. For places, a local map could answer a question an image alone couldn’t.</p>
+        </div>
+        <article class="trial">
+          <div>
+            <p class="label">01 / Search speed</p>
+            <h3>How soon can you start looking?</h3>
+            <p>CLIP processed about 3.5 times as many images per second. SigLIP2 ranked some results better farther down the list. We chose CLIP to make more photos searchable sooner.</p>
+          </div>
+          <figure class="plot">
+            <figcaption>Images per second <span>Higher is faster</span></figcaption>
+            <div class="series">CLIP ViT-B/32 <b>243–245</b></div>
+            <div class="track"><i style="--share:98%"></i></div>
+            <div class="series">SigLIP2 Base <b>70</b></div>
+            <div class="track secondary"><i style="--share:28%"></i></div>
+            <p>We tested 240 generated images and 24 queries in a model benchmark. These speeds exclude reading photos, decoding them and saving the index.</p>
+          </figure>
+        </article>
+        <article class="trial">
+          <div>
+            <p class="label">02 / People</p>
+            <h3>When is a face match worth suggesting?</h3>
+            <p>OpenCV SFace found more matches at the same false-match count. Both missed many pairs. Build 4 uses dlib for everyday grouping. We use SFace in separate tests of how faces change over the years.</p>
+          </div>
+          <figure class="plot">
+            <figcaption>Same-person pairs found <span>Out of 99</span></figcaption>
+            <div class="series">OpenCV SFace <b>37</b></div>
+            <div class="track"><i style="--share:37.37%"></i></div>
+            <div class="series">dlib ResNet <b>20</b></div>
+            <div class="track secondary"><i style="--share:20.2%"></i></div>
+            <p>Each model also accepted 2 of 279 different-person pairs in this small comparison. These counts don’t predict accuracy in your library.</p>
+          </figure>
+        </article>
+        <article class="trial">
+          <div>
+            <p class="label">03 / Descriptions</p>
+            <h3>Which details are worth the wait?</h3>
+            <p>SmolVLM2 ran nearly twice as fast as Qwen3-VL, but its shorter captions often left out useful details. We decided to describe selected photos while visual search keeps growing.</p>
+          </div>
+          <div class="summary-stat">
+            <strong>2,500</strong>
+            <h4>photos described by both models</h4>
+            <p>A separate packaging trial compared Florence-2, LFM2-VL and InternVL3. InternVL3 1B ran with its own local runtime inside the signed Mac app.</p>
+          </div>
+        </article>
+        <article class="trial">
+          <div>
+            <p class="label">04 / Places</p>
+            <h3>How close is “nearby”?</h3>
+            <p>A camera can record coordinates without knowing the name of a place. UnEarth looks up nearby towns in an offline index and keeps the distance with each result.</p>
+          </div>
+          <div class="summary-stat">
+            <strong>1,164 <span>/ 1,165</span></strong>
+            <h4>location groups with a local lookup result</h4>
+            <p>In one library, 1,113 of those groups were within 10 km of a populated place. A result can describe a region without identifying an exact venue.</p>
+          </div>
+        </article>
+        <details class="archive">
+          <summary>See all 11 original candidates</summary>
+          <dl>
+            <div><dt>Search · 2</dt><dd>LAION CLIP ViT-B/32 and Google SigLIP2 Base.</dd></div>
+            <div><dt>Descriptions · 5</dt><dd>Qwen3-VL 2B, SmolVLM2 500M, Florence-2 Large, LFM2-VL 450M and InternVL3 1B.</dd></div>
+            <div><dt>People · 4</dt><dd>OpenCV SFace, dlib ResNet v1, Intel FP16 and SeetaFace6. Intel and SeetaFace were on the shortlist and did not participate in the paired comparison above.</dd></div>
+          </dl>
+          <p>Before including a model, we check the exact version, redistribution terms, memory use and performance inside the signed app. Larger local models, including Qwen, help our team review code and evaluate descriptions. They stay out of the download.</p>
+        </details>
+      </div>
+    </section>
+    <section class="chapter paper" id="stack" aria-labelledby="workflow">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">On your Mac</p>
+          <h2 id="workflow">Search while the library <em>gets ready.</em></h2>
+          <p class="intro">You can start looking through a small set of photos while UnEarth works through the rest. Early results can change as more photos become searchable.</p>
+          <p class="release"><strong>Mac alpha · Build 4</strong><br>Apple silicon · macOS 27.2 or later<br>1.83 GB · Signed and notarized</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Connect Apple Photos</h3><p>You choose whether to grant access. UnEarth reads available previews, dates and location information. Hidden and Recently Deleted items are excluded.</p></li>
+          <li><h3>Try a first search</h3><p>UnEarth selects up to 300 photos for the initial search set. They give you a starting point while your Mac builds a broader visual index.</p></li>
+          <li><h3>Explore a familiar face</h3><p>With grouping enabled, People opens on portraits. Open one to browse photos. Choose <strong>Confirm more photos</strong> when you’re ready to review suggestions.</p></li>
+          <li><h3>Come back to a day</h3><p>Look for a moment you saved or see what else happened that day. Library status shows how much of the collection is ready to search.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+      <div class="wrap split">
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="5" y="14" width="22" height="16" rx="4"/><path d="M9 14V9a7 7 0 1 1 14 0v5m-7 6v4"/></svg>
+          <h2 id="privacy-title">What stays <em>private?</em></h2>
+        </div>
+        <div>
+          <p>UnEarth runs its models on your Mac. Your search index, face groups, names and saved moments stay there. UnEarth doesn’t upload your library to us or a third-party AI service.</p>
+          <p>Your originals stay in Photos. If you choose to export an album, UnEarth adds only the photos you confirm. If you enable iCloud preview retrieval, Photos may contact Apple.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter future" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <p class="eyebrow">Research · Outside Build 4</p>
+        <h2 id="research-title">A game, a concert <em>or a tour?</em></h2>
+        <p>You have a dozen photos from a ballpark but can’t remember the occasion. The home team was away that day. Could that have been the afternoon you toured the field?</p>
+        <p>We’re testing whether public event calendars can prompt memories like this. A venue and date can reveal something personal, so the experiment is separate from the app. Build 4 makes no calendar lookups.</p>
+        <a class="back" href="#top">Back to the top <span aria-hidden="true">↑</span></a>
+      </div>
     </section>
   </main>
-  <footer><a href="../"><img src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos"></a><p>Model development story · 2026</p></footer>
+  <footer class="wrap">
+    <a class="brand" href="/" aria-label="UnEarth Photos home"><img src="../assets/unearth-photos-solid.svg" alt="UnEarth Photos" width="1116" height="362"></a>
+    <p>Model build · December 2026</p>
+    <a href="/">Explore UnEarth <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>
