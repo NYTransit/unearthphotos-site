@@ -74,6 +74,14 @@ class Downloads(unittest.TestCase):
         self.assertEqual(newest([fixture(5)] + releases)[0].label, "5")
         self.assertRaises(ValueError, newest, [fixture("4.1"), fixture("4.1", "0.1.1")])
 
+    def test_five_in_place_upgrade_and_separate_reset(self):
+        html = render(PAGE.read_text(), [fixture("4.1"), fixture(5)])
+        self.assertIn("UnEarth-0.1.0-5.dmg", html)
+        self.assertNotIn("UnEarth-0.1.0-4.1.dmg", html)
+        self.assertIn("Skip Reset UnEarth", html)
+        self.assertIn("updated privacy notice", html)
+        self.assertEqual(html.count('href="/alpha-download/UnEarth-Cleanup.dmg"'), 1)
+
     def test_malformed_or_incomplete_patch_is_never_listed(self):
         for value in ["4.", "4.0", "4.01", "04.1", "4.1.2", "4.100", "4x1"]:
             self.assertFalse(newest([fixture(value)]))
