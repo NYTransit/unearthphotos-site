@@ -74,6 +74,18 @@ class Downloads(unittest.TestCase):
         self.assertEqual(newest([fixture(5)] + releases)[0].label, "5")
         self.assertRaises(ValueError, newest, [fixture("4.1"), fixture("4.1", "0.1.1")])
 
+    def test_six_fresh_install_and_separate_reset(self):
+        html = render(PAGE.read_text(), [fixture(5), fixture(6)])
+        self.assertIn("Explore Build 6", html)
+        self.assertIn("Build 6 <span", html)
+        self.assertNotIn("Explore Build 5", html)
+        self.assertIn("Skip Reset UnEarth", html)
+        self.assertIn("Clean install…", html)
+        self.assertIn("Review Photos access…", html)
+        self.assertIn("permanently deletes", html)
+        self.assertEqual(html.count('href="/alpha-download/UnEarth-Cleanup.dmg"'), 1)
+        self.assertEqual(html.count('/mac-alpha-0.1.0-6/UnEarth-0.1.0-6.dmg'), 1)
+
     def test_five_in_place_upgrade_and_separate_reset(self):
         html = render(PAGE.read_text(), [fixture("4.1"), fixture(5)])
         self.assertIn("UnEarth-0.1.0-5.dmg", html)
